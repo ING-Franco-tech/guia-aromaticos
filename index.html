@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compuestos aromáticos paso a paso</title>
+<meta name="description" content="Examen de compuestos aromáticos resuelto paso a paso, teoría desde cero y práctica con preguntas nuevas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:ital,wght@0,500;0,600;0,700;0,800;1,500&family=JetBrains+Mono:wght@500&display=swap">
+<style>/* Misma línea gráfica del aula virtual: papel claro, tarjetas suaves con sombra violeta, botones en píldora. */
+:root{
+  --ink:#2b2140; --ink-2:#5d5475; --ink-3:#9a93ad; --ink-4:#cbc5da;
+  --paper:#fffefd; --sheet:#fff; --line:rgba(43,33,64,.11); --line-2:rgba(43,33,64,.06);
+  --fire:#f0562e; --fire-l:#ffe9e2; --pink:#e6427a; --pink-l:#ffe6ee;
+  --teal:#0b8f84; --teal-b:#19b8a6; --teal-l:#d9f5f0; --sun:#ffb81f; --sun-d:#b77900; --sun-l:#fff1c9;
+  --violet:#6b4fd8; --violet-d:#5236c4; --violet-l:#ece7ff;
+  --c-eut:#d6334f; --c-per:#6b4fd8; --c-dis:#0b8f84;
+  --sh:0 30px 60px -38px rgba(107,79,216,.55),0 0 0 1px rgba(43,33,64,.05);
+  --sh-s:0 18px 36px -26px rgba(107,79,216,.55),0 0 0 1px rgba(43,33,64,.05);
+  --disp:"Poppins","Segoe UI",system-ui,sans-serif; --body:"Nunito","Segoe UI",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.22,1,.36,1); --pop:cubic-bezier(.34,1.56,.64,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.62 var(--body);-webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 32px}
+.readbar{position:fixed;left:0;top:0;height:4px;width:0;z-index:90;background:linear-gradient(90deg,var(--pink),var(--sun),var(--teal-b),var(--violet));transition:width .3s var(--ease)}
+.wrap{max-width:1380px;margin:0 auto}
+header.top{display:flex;align-items:center;gap:22px;padding-block:26px 12px;flex-wrap:wrap}
+header.top img{height:64px;width:auto;flex:none;border-radius:12px;background:#fff;padding:5px;box-shadow:var(--sh-s)}
+.meta{display:grid;gap:4px;min-width:0;flex:1 1 320px}
+.meta .kicker{font:600 12px var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.meta h1{font:700 clamp(26px,3.4vw,40px)/1.08 var(--disp);letter-spacing:-.03em;margin:0}
+.meta h1 .p{color:var(--pink)} .meta h1 .t{color:var(--teal)}
+.meta .sub{font-size:15px;color:var(--ink-2)}
+.meta .sub i{font-family:var(--disp);font-weight:500}
+nav.docs{display:inline-flex;gap:4px;margin-top:12px;background:var(--violet-l);border-radius:40px;padding:4px}
+nav.docs button{font:600 15px var(--disp);border:0;background:transparent;color:var(--violet);padding:9px 20px;min-height:44px;border-radius:40px;cursor:pointer;transition:background .3s,color .3s}
+nav.docs button[aria-selected="true"]{background:var(--violet);color:#fff;box-shadow:0 10px 20px -10px rgba(107,79,216,.9)}
+nav.tabs{display:flex;gap:8px;padding-block:14px 12px;flex-wrap:wrap}
+nav.tabs button{font:600 14px/1.25 var(--disp);border:0;background:#fff;color:var(--ink);padding:9px 15px;border-radius:18px;cursor:pointer;min-height:44px;text-align:left;box-shadow:var(--sh-s);transition:transform .4s var(--pop),background .3s,color .3s}
+nav.tabs button:hover{transform:translateY(-2px)}
+nav.tabs button small{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+nav.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+nav.tabs button[aria-selected="true"] small{color:var(--sun)}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:8px}
+.statement{font-size:16px;background:var(--sun-l);border-radius:22px 22px 22px 6px;padding:14px 20px;margin-bottom:16px}
+.statement b.lead{font:700 13px var(--disp);letter-spacing:.06em;text-transform:uppercase;color:var(--sun-d);margin-right:8px}
+.stage{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:920px){.stage{grid-template-columns:minmax(0,1fr)}}
+figure.plate{margin:0;background:#fff;border-radius:26px;overflow:hidden;position:sticky;top:12px;box-shadow:var(--sh)}
+@media (max-width:920px){figure.plate{position:static}}
+figure.plate svg{display:block;width:100%;height:auto;max-width:100%}
+.nowdraw{font:600 14px/1.35 var(--disp);color:var(--ink);background:var(--violet-l);padding:10px 16px;min-height:44px;display:flex;align-items:center;gap:10px}
+.nowdraw .k{flex:none;font:700 11.5px var(--disp);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--violet);border-radius:30px;padding:3px 10px}
+.nowdraw.done .k{background:var(--teal)}
+figure.plate figcaption{font:500 12.5px var(--disp);color:var(--ink-2);padding:9px 16px 12px;display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center}
+.legend b{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px}
+.legend i.dash{background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 8px)!important}
+.panel{background:#fff;border-radius:26px;padding:22px 24px 18px;min-width:0;box-shadow:var(--sh)}
+.stepcount{font:600 12px var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.panel h2{font:600 24px/1.2 var(--disp);letter-spacing:-.02em;margin:8px 0 14px;text-wrap:balance}
+.stepbody{min-height:160px}
+.stepbody p{margin:0 0 .75em;color:#3a3150}
+.stepbody ul,.stepbody ol{margin:0 0 .8em;padding-left:1.25em}
+.stepbody li{margin-bottom:.35em}
+.qpp{display:grid;gap:10px;margin:0 0 1.05em}
+.qpp p{margin:0;padding:10px 16px 11px;border-radius:18px 18px 18px 6px;background:var(--teal-l);font-size:16px}
+.qpp p.w{background:var(--sun-l)} .qpp p.f{background:var(--violet-l)}
+.qpp p b.h{display:block;font:700 11.5px var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:2px}
+.qpp p.w b.h{color:var(--sun-d)} .qpp p.f b.h{color:var(--violet)}
+.reaction{font-size:19px;background:#fff;border-left:5px solid var(--violet);border-radius:8px 22px 22px 8px;box-shadow:var(--sh-s);padding:11px 16px;margin:.5em 0 1em;overflow-x:auto}
+.reaction small{display:block;font:700 11.5px var(--disp);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:3px}
+.note{font-size:15px;background:var(--pink-l);border-radius:22px 22px 22px 6px;padding:11px 16px;margin:.4em 0 1em}
+.note b.h{font:700 11.5px var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--pink);margin-right:6px}
+.formula{overflow-x:auto;overflow-y:hidden;margin:.2em 0 .9em;padding:2px 0}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:15.5px;margin:.2em 0 1em}
+.facts dt{font:600 12.5px var(--disp);color:var(--ink-3);padding-top:2px}
+.facts dd{margin:0;font-variant-numeric:tabular-nums}
+.mono{font-family:var(--mono);font-size:.86em;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font:700 11.5px var(--disp);letter-spacing:.05em;padding:3px 11px;border-radius:30px;white-space:nowrap;text-transform:uppercase}
+.tag.e{color:var(--c-eut);background:var(--pink-l)} .tag.p{color:var(--c-per);background:var(--violet-l)} .tag.d{color:var(--c-dis);background:var(--teal-l)} .tag.b{color:var(--ink-2);background:var(--line-2)}
+.tablewrap{overflow-x:auto;margin:.4em 0 1em;border-radius:18px;box-shadow:var(--sh-s)}
+table.t{border-collapse:collapse;font-size:14.5px;width:100%;background:#fff}
+table.t th{font:600 12px var(--disp);letter-spacing:.02em;color:#fff;background:var(--ink);text-align:left;padding:8px 10px;vertical-align:bottom}
+table.t td{border-bottom:1px solid var(--line);padding:7px 10px;vertical-align:top;font-variant-numeric:tabular-nums}
+table.t td.num,table.t th.num{text-align:right}
+table.t td.num{font-family:var(--mono);font-size:13px;white-space:nowrap}
+table.t tr.tot td{font-weight:700;background:var(--sun-l)}
+.refs{font-size:14.5px;padding-left:1.4em}
+.refs li{margin-bottom:.5em}
+.trazos{margin:4px 0 6px;border-top:1px dashed var(--line);padding-top:12px}
+.trazos h3{font:700 12px var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--violet);margin:0 0 6px}
+.trazos ol{margin:0;padding:0;list-style:none;counter-reset:z;display:grid;gap:4px}
+.trazos li{counter-increment:z;display:flex;gap:10px;font-size:14.5px;line-height:1.4;padding:5px 8px;border-radius:12px;color:var(--ink-2);transition:background .3s,color .3s}
+.trazos li::before{content:counter(z);flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 11px var(--disp);background:var(--line-2);color:var(--ink-2)}
+.trazos li.now{background:var(--violet-l);color:var(--ink)}
+.trazos li.now::before{background:var(--violet);color:#fff}
+.trazos li.ok::before{background:var(--teal-l);color:var(--teal)}
+.navrow{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.navbtn{font:600 15px var(--disp);border-radius:40px;padding:10px 20px;min-height:44px;cursor:pointer;border:2px solid var(--violet);transition:transform .4s var(--pop),box-shadow .4s}
+.navbtn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 24px -12px rgba(107,79,216,.8)}
+.navbtn.prev{background:#fff;color:var(--violet)}
+.navbtn.next{background:var(--violet);color:#fff}
+.navbtn.ghost{background:#fff;color:var(--ink-2);border-color:var(--ink-4);font-weight:500}
+.navbtn:disabled{opacity:.4;cursor:default}
+.speed{font:500 13px var(--disp);color:var(--ink-2);margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+.speed select{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--ink-4);border-radius:30px;padding:6px 10px;min-height:36px}
+.progress{height:8px;background:var(--line-2);border-radius:8px;margin-top:14px;overflow:hidden}
+.progress div{height:100%;background:linear-gradient(90deg,#8fe6d8,var(--teal-b));width:0;border-radius:8px;transition:width .35s var(--ease)}
+details.index{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+details.index summary{font:600 13.5px var(--disp);cursor:pointer;color:var(--ink-2)}
+.steplist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:2px;counter-reset:s}
+.steplist li{counter-increment:s}
+.steplist button{all:unset;display:flex;gap:10px;width:100%;box-sizing:border-box;padding:6px 10px;border-radius:12px;cursor:pointer;font:500 14px var(--body);color:var(--ink)}
+.steplist button::before{content:counter(s);font:600 12px var(--disp);color:var(--ink-3);min-width:1.6em;text-align:right;padding-top:1px}
+.steplist button[aria-current="step"]{background:var(--violet-l);font-weight:700}
+footer{margin-top:30px;padding-top:12px;font-size:13px;color:var(--ink-3);display:grid;gap:4px}
+/* SVG */
+svg text{font-family:var(--disp)}
+svg .halo{paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+svg .pop{transform-box:fill-box;transform-origin:center}
+body.figmode{padding:0;background:#fff}
+body.figmode .wrap>*:not(.stage),body.figmode .panel,body.figmode figcaption,body.figmode .nowdraw,body.figmode .readbar{display:none!important}
+body.figmode .stage{display:block}
+body.figmode figure.plate{border-radius:0;box-shadow:none;position:static}
+
+[hidden]{display:none!important}
+.ptools{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.ptool{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--disp);border:2px solid var(--ink-4);background:#fff;color:var(--ink-2);border-radius:40px;padding:8px 16px;min-height:44px;cursor:pointer;transition:transform .3s var(--pop),background .3s,color .3s,border-color .3s}
+.ptool .ic{display:inline-flex}
+.ptool[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:#fff;transform:translateY(-2px);box-shadow:0 10px 20px -10px rgba(107,79,216,.9)}
+#pfig{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2728%27%20height%3D%2728%27%3E%3Cpath%20d%3D%27M14%201v10M14%2017v10M1%2014h10M17%2014h10%27%20stroke%3D%27%23ff6a00%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27/%3E%3Ccircle%20cx%3D%2714%27%20cy%3D%2714%27%20r%3D%272%27%20fill%3D%27%23ff6a00%27/%3E%3C/svg%3E") 14 14, crosshair;touch-action:manipulation}
+
+.pfb{font-size:15.5px;border-radius:18px 18px 18px 6px;padding:0;margin:6px 0 10px;min-height:0}
+.pfb:not(:empty){padding:11px 16px;background:var(--line-2)}
+.pfb.ok{background:var(--teal-l);color:#0a5f57}
+.pfb.bad{background:var(--pink-l);color:#9b1d48}
+.phints{margin:0 0 8px;padding-left:1.3em;font-size:15px}
+.phints li{background:var(--sun-l);border-radius:14px;padding:8px 12px;margin-bottom:6px}
+.numin{font:600 15px var(--disp);display:inline-flex;align-items:center;gap:8px;margin:4px 10px 8px 0}
+.numin input{font:600 17px var(--mono);width:120px;padding:8px 12px;border:2px solid var(--ink-4);border-radius:14px}
+.numin input:focus{border-color:var(--violet);outline:none}
+.choices{display:grid;gap:8px;margin:4px 0 10px}
+.choice{font:600 16px var(--body);text-align:left;background:#fff;border:2px solid var(--ink-4);border-radius:16px;padding:10px 14px;cursor:pointer}
+.choice:hover{border-color:var(--violet)}
+.choice.ok{border-color:var(--teal);background:var(--teal-l)}
+.choice.bad{border-color:var(--pink);background:var(--pink-l)}
+
+.pwhy{font-size:14.5px;color:#5b5170;background:var(--line-2);border-radius:12px;padding:8px 12px}
+.pwhy b{color:var(--violet)}
+.comp3{display:flex;flex-wrap:wrap;gap:4px 6px}
+.comp3 .numin input{width:86px}
+.numin input.bad{border-color:var(--pink);background:var(--pink-l)}
+.pnote{display:block;margin-top:6px;font-size:14px;color:var(--ink-3)}
+.pbody table.t{margin:6px 0 10px;font-size:13.5px}
+.pbody ol{padding-left:1.2em}
+#plist{max-height:340px;overflow:auto}
+.choice{display:flex;gap:10px;align-items:flex-start}
+.choice .lt{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--disp);background:var(--line-2);color:var(--ink-2);margin-top:1px}
+.choice.sel{border-color:var(--violet);background:var(--violet-l)}
+.choice.sel .lt{background:var(--violet);color:#fff}
+.nota{display:flex;gap:16px;align-items:center;background:var(--violet-l);border-radius:18px;padding:14px 16px;margin:4px 0 12px}
+.nota .big{font:800 46px var(--disp);color:var(--violet);line-height:1}
+.rh{font:700 13px var(--disp);letter-spacing:.06em;text-transform:uppercase;color:var(--violet);margin:14px 0 6px}
+.rcats{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.rcats li{display:grid;grid-template-columns:1fr 90px auto;gap:10px;align-items:center;font-size:14.5px}
+.rcats .bar{height:9px;border-radius:9px;background:var(--line-2);overflow:hidden}
+.rcats .bar i{display:block;height:100%;background:var(--teal)}
+.rtab td{vertical-align:top;font-size:14px}
+.rtab .rs{color:var(--ink-2)}
+.rtab .rw{margin-top:4px;font-size:13.5px;color:var(--ink-3)}
+.rtab .rm{font:800 18px var(--disp);text-align:center}
+.rtab tr.rok .rm{color:var(--teal)} .rtab tr.rbad .rm{color:var(--pink)} .rtab tr.rmid .rm{color:#b77900}
+.choice .tx{flex:1;min-width:0}
+.pcomp{display:flex;gap:6px;align-items:center;flex-wrap:wrap;width:100%;font:600 13px var(--disp);color:var(--ink-3)}
+.pcomp button{font:700 13px var(--disp);border:2px solid var(--cc);color:var(--cc);background:#fff;border-radius:30px;padding:5px 12px;cursor:pointer}
+.pcomp button[aria-pressed="true"]{background:var(--cc);color:#fff}
+</style>
+<style>
+.statement b.lead{margin-right:8px}
+.answer{background:var(--teal-l);border-left:5px solid var(--teal);border-radius:8px 22px 22px 8px;padding:12px 18px;margin:.6em 0 1em;font-size:16.5px}
+.answer b.h{display:block;font:700 11.5px var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+.answer p{margin:.15em 0}
+.qpp p.q{background:var(--teal-l)} .qpp p.q b.h{color:var(--teal)}
+#practice .stepbody{min-height:0}
+#pprompt{font:600 18px/1.45 var(--body);margin:4px 0 12px}
+.qexp{font-size:15.5px;background:var(--teal-l);border-radius:18px 18px 18px 6px;padding:12px 16px;margin:8px 0 4px;color:#1f3f3b}
+.qexp b.h{display:block;font:700 11.5px var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+.qexp ul{margin:.2em 0;padding-left:1.2em}
+.choice .tx{flex:1}
+sub{font-size:.72em}
+</style>
+</head>
+<body>
+<div class="readbar" id="readbar"></div>
+<div class="wrap">
+<header class="top">
+  <div class="meta">
+    <span class="kicker">Química orgánica · Compuestos aromáticos · Evaluación de recuperación</span>
+    <h1><span class="p">Benceno</span> y sus <span class="t">derivados</span></h1>
+    <span class="sub">Nombrar, dibujar y completar reacciones, <i>trazo por trazo</i>, aunque nunca hayas visto el tema.</span>
+  </div>
+</header>
+<nav class="docs" role="tablist" aria-label="Documento">
+  <button role="tab" id="doc-examen" aria-selected="true">Examen resuelto</button>
+  <button role="tab" id="doc-aprende" aria-selected="false">Aprende desde cero</button>
+  <button role="tab" id="doc-practica" aria-selected="false">Práctica</button>
+</nav>
+<nav class="tabs" role="tablist" aria-label="Secciones" id="tabs"></nav>
+<div class="statement" id="statement"></div>
+<div class="stage" id="stage">
+  <figure class="plate" id="plate">
+    <svg id="fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-label="Estructura del paso actual">
+      <rect id="figbg" x="0" y="0" width="900" height="620" fill="#fff"/>
+      <g id="layers"></g><g id="labels"></g>
+      <g id="pen" style="display:none"><circle r="10" fill="#ffb81f" fill-opacity=".35"/><circle r="4.5" fill="#2b2140"/></g>
+    </svg>
+    <div class="nowdraw" id="nowdraw" aria-live="polite"></div>
+    <figcaption class="legend" id="legend"></figcaption>
+  </figure>
+  <section class="panel">
+    <div class="stepcount"><span id="stepcount"></span><span id="stepkind"></span></div>
+    <h2 id="steptitle"></h2>
+    <div class="stepbody" id="stepbody"></div>
+    <div class="trazos" id="trazos"></div>
+    <div class="navrow">
+      <button class="navbtn prev" id="prev" type="button">Anterior</button>
+      <button class="navbtn next" id="next" type="button">Siguiente</button>
+      <button class="navbtn ghost" id="replay" type="button">Repetir trazos</button>
+      <label class="speed">Velocidad
+        <select id="speed"><option value="0.5">lenta</option><option value="1" selected>normal</option><option value="2">rápida</option><option value="0">sin animación</option></select>
+      </label>
+    </div>
+    <div class="progress"><div id="bar"></div></div>
+    <details class="index"><summary>Índice de pasos de esta sección</summary><ol class="steplist" id="steplist"></ol></details>
+  </section>
+</div>
+<div class="stage" id="practice" hidden>
+  <figure class="plate">
+    <svg id="pfig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-label="Figura de la pregunta">
+      <rect id="pbg" x="0" y="0" width="900" height="620" fill="#fff"/>
+      <g id="player"></g><g id="plabels"></g>
+    </svg>
+  </figure>
+  <section class="panel">
+    <div class="stepcount"><span id="pcount"></span><span class="tag b">Práctica</span></div>
+    <div class="stepbody">
+      <div id="pprompt"></div>
+      <div class="choices" id="popts"></div>
+      <div class="pfb" id="pfb" aria-live="polite"></div>
+      <div class="qexp" id="pexp" hidden></div>
+    </div>
+    <div class="navrow"><button class="navbtn next" id="pnext" type="button" disabled>Siguiente pregunta</button></div>
+  </section>
+</div>
+<footer id="footer">
+  <span></span>
+  <span>En los dibujos cada esquina del hexágono es un carbono; los hidrógenos del anillo no se escriben. Teclas ← y → para avanzar.</span>
+</footer>
+</div>
+<script>
+/* ================================================================
+   Compuestos aromáticos paso a paso: dibujo de moléculas,
+   nombrador automático y contenido (examen, teoría y práctica).
+   ================================================================ */
+"use strict";
+
+/* ---------------- utilidades de texto ---------------- */
+const K = {
+  Q: (que, por, para) => `<div class="qpp"><p class="q"><b class="h">Qué hacemos</b>${que}</p><p class="w"><b class="h">Por qué</b>${por}</p><p class="f"><b class="h">Para qué</b>${para}</p></div>`,
+  RX: (label, body) => `<div class="reaction"><small>${label}</small>${body}</div>`,
+  NOTE: (t, b) => `<div class="note"><b class="h">${t}</b>${b}</div>`,
+  ERR: (b) => `<div class="note"><b class="h">Error común</b>${b}</div>`,
+  FACTS: (rows) => `<dl class="facts">${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>`,
+  TB(head, rows) {
+    const th = head.map((x) => `<th>${x}</th>`).join("");
+    const tr = rows.map((r) => "<tr>" + r.map((c) => `<td>${c}</td>`).join("") + "</tr>").join("");
+    return `<div class="tablewrap"><table class="t"><thead><tr>${th}</tr></thead><tbody>${tr}</tbody></table></div>`;
+  },
+  ANS: (html) => `<div class="answer"><b class="h">Respuesta</b>${html}</div>`
+};
+const h = (s) => String(s).replace(/([A-Za-z\)])(\d+)/g, "$1<sub>$2</sub>");   // CH3 → CH<sub>3</sub>
+const TAG = {
+  nom: '<span class="tag p">Nombrar</span>', dib: '<span class="tag d">Dibujar</span>', rx: '<span class="tag e">Reacción</span>',
+  teo: '<span class="tag b">Teoría</span>', met: '<span class="tag b">Método</span>'
+};
+
+/* ---------------- dibujo de moléculas ---------------- */
+const QC = { ring: "#2b2140", dbl: "#6b4fd8", num: "#0b8f84", sub: "#e6427a", name: "#6b4fd8", gray: "#8a8199", hl: "#f0562e", ok: "#0b8f84" };
+const SC = { w: 900, h: 620 };
+const SCR = { w: 1060, h: 470 };
+const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+const f1 = (x) => x.toFixed(1);
+
+function hexagon(cx, cy, r, a0 = -90) { const v = []; for (let k = 0; k < 6; k++) { const a = (a0 + 60 * k) * Math.PI / 180; v.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } return { cx, cy, r, v }; }
+const hexPath = (H) => H.v.map((p, k) => (k ? "L" : "M") + f1(p[0]) + "," + f1(p[1])).join(" ") + " Z";
+function dblPath(H, pairs) {
+  let d = "";
+  for (const [a, b] of pairs) { const A = lerp([H.cx, H.cy], H.v[a], 0.76), B = lerp([H.cx, H.cy], H.v[b], 0.76), A2 = lerp(A, B, 0.15), B2 = lerp(B, A, 0.15); d += `M${f1(A2[0])},${f1(A2[1])} L${f1(B2[0])},${f1(B2[1])} `; }
+  return d;
+}
+const KEK1 = [[0, 1], [2, 3], [4, 5]], KEK2 = [[1, 2], [3, 4], [5, 0]];
+const N1 = "Se dibuja el hexágono: cada esquina es un carbono que no se escribe.";
+const N2 = "Se dibujan los tres dobles enlaces alternados (uno sí, uno no), por dentro.";
+function ringIt(H, o = {}) {
+  const g = o.g || "mol";
+  const it = [{ t: "pa", d: hexPath(H), c: QC.ring, w: o.w || 4, g, n: o.n1 === undefined ? N1 : o.n1, quick: o.quick }];
+  if (o.sat) return it;
+  if (o.circle) it.push({ t: "ring", at: [H.cx, H.cy], r: H.r * 0.58, c: QC.dbl, w: 3, g, n: o.n2 === undefined ? "Se dibuja el círculo: los 6 electrones de los dobles enlaces están repartidos en todo el anillo." : o.n2, quick: o.quick });
+  else it.push({ t: "pa", d: dblPath(H, o.kek2 ? KEK2 : KEK1), c: QC.dbl, w: (o.w || 4) - 0.5, g, n: o.n2 === undefined ? N2 : o.n2, quick: o.quick });
+  return it;
+}
+function numIt(H, start, dir, o = {}) {
+  const it = [];
+  for (let k = 0; k < 6; k++) { const v = ((start + dir * k) % 6 + 6) % 6; const P = lerp([H.cx, H.cy], H.v[v], 0.5); it.push({ t: "tx", at: P, s: String(k + 1), fs: o.fs || 18, fw: 800, c: QC.num, g: o.g || "num", n: k === 0 ? (o.n || `Se numeran los carbonos del 1 al 6${dir === 1 ? " en el sentido de las agujas del reloj" : " en sentido contrario a las agujas del reloj"}.`) : undefined, quick: true }); }
+  return it;
+}
+/* grupos: r = cómo se escribe a la derecha/arriba/abajo, l = a la izquierda, p = prefijo en el nombre */
+const GR = {
+  CH3: { r: "CH3", l: "H3C", p: "metil", nm: "metilo", f: "CH<sub>3</sub>" },
+  C2H5: { r: "CH2CH3", l: "CH3CH2", p: "etil", nm: "etilo", f: "CH<sub>2</sub>CH<sub>3</sub>" },
+  Cl: { r: "Cl", l: "Cl", p: "cloro", nm: "cloro", f: "Cl" }, Br: { r: "Br", l: "Br", p: "bromo", nm: "bromo", f: "Br" },
+  I: { r: "I", l: "I", p: "yodo", nm: "yodo", f: "I" }, F: { r: "F", l: "F", p: "fluoro", nm: "flúor", f: "F" },
+  NO2: { r: "NO2", l: "O2N", p: "nitro", nm: "nitro", f: "NO<sub>2</sub>" }, NH2: { r: "NH2", l: "H2N", p: "amino", nm: "amino", f: "NH<sub>2</sub>" },
+  OH: { r: "OH", l: "HO", p: "hidroxi", nm: "hidroxilo", f: "OH" }, COOH: { r: "COOH", l: "HOOC", p: "carboxi", nm: "carboxilo", f: "COOH" },
+  CHO: { r: "CHO", l: "OHC", p: "formil", nm: "aldehído (formilo)", f: "CHO" }, SO3H: { r: "SO3H", l: "HO3S", p: "sulfo", nm: "sulfónico", f: "SO<sub>3</sub>H" },
+  vinil: { r: "CH=CH2", l: "H2C=CH", p: "vinil", nm: "vinilo", f: "CH=CH<sub>2</sub>" }, COCH3: { r: "COCH3", l: "H3COC", p: "acetil", nm: "acetilo", f: "COCH<sub>3</sub>" },
+  iPr: { br: ["CH", 2], p: "isopropil", nm: "isopropilo", f: "CH(CH<sub>3</sub>)<sub>2</sub>" }, tBu: { br: ["C", 3], p: "terc-butil", nm: "terc-butilo", f: "C(CH<sub>3</sub>)<sub>3</sub>" }
+};
+const rot = (d, a) => { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180); return [d[0] * c - d[1] * s, d[0] * s + d[1] * c]; };
+function subIt(H, k, key, o = {}) {
+  const G = GR[key], V = H.v[k], dir = [(V[0] - H.cx) / H.r, (V[1] - H.cy) / H.r], L = o.L || 44, fs = o.fs || 26, g = o.g || "mol", col = o.c || QC.sub;
+  const E = [V[0] + dir[0] * L, V[1] + dir[1] * L], horiz = Math.abs(dir[0]) > 0.6, it = [];
+  it.push({ t: "l", a: V, b: E, c: QC.ring, w: 3.5, g, n: o.n, quick: o.quick });
+  if (G.br) {
+    const C = horiz ? [E[0] + dir[0] * fs * 0.7, E[1]] : [E[0], E[1] + dir[1] * fs * 0.62];
+    it.push({ t: "tx", at: C, s: G.br[0], fs, fw: 700, c: col, g, quick: true });
+    const angs = G.br[1] === 2 ? [-62, 62] : [-75, 0, 75];
+    for (const a of angs) {
+      const d = rot(dir, a), S = [C[0] + d[0] * fs * 0.62, C[1] + d[1] * fs * 0.62], T = [C[0] + d[0] * (fs * 0.62 + 30), C[1] + d[1] * (fs * 0.62 + 30)];
+      it.push({ t: "l", a: S, b: T, c: QC.ring, w: 3, g, quick: true });
+      const hz = Math.abs(d[0]) > 0.45;
+      it.push({ t: "tx", at: hz ? [T[0] + d[0] * 4, T[1] + d[1] * 6] : [T[0], T[1] + d[1] * fs * 0.6], s: hz && d[0] < 0 ? "H3C" : "CH3", fs: fs - 3, fw: 700, c: col, anchor: hz ? (d[0] < 0 ? "end" : "start") : "middle", g, quick: true });
+    }
+    return it;
+  }
+  const lab = horiz && dir[0] < 0 ? G.l : G.r;
+  const P = horiz ? [E[0] + dir[0] * 5, E[1]] : [E[0], E[1] + dir[1] * fs * 0.62];
+  it.push({ t: "tx", at: P, s: lab, fs, fw: 700, c: col, anchor: horiz ? (dir[0] < 0 ? "end" : "start") : "middle", g, quick: true });
+  return it;
+}
+/* aldehído escrito completo (C=O y H), hacia arriba */
+function choFull(H, k, o = {}) {
+  const V = H.v[k], E = [V[0], V[1] - 40], g = o.g || "mol", fs = 26;
+  const C = [E[0], E[1] - 14];
+  return [
+    { t: "l", a: V, b: E, c: QC.ring, w: 3.5, g, n: o.n },
+    { t: "tx", at: C, s: "C", fs, fw: 700, c: QC.sub, g, quick: true },
+    { t: "l", a: [C[0] - 10, C[1] - 12], b: [C[0] - 40, C[1] - 38], c: QC.sub, w: 3, g, n: "Doble enlace al oxígeno: C=O." },
+    { t: "l", a: [C[0] - 4, C[1] - 16], b: [C[0] - 34, C[1] - 42], c: QC.sub, w: 3, g, quick: true },
+    { t: "tx", at: [C[0] - 50, C[1] - 52], s: "O", fs, fw: 700, c: QC.sub, g, quick: true },
+    { t: "l", a: [C[0] + 10, C[1] - 12], b: [C[0] + 36, C[1] - 36], c: QC.sub, w: 3, g, n: "Enlace sencillo al hidrógeno: C–H." },
+    { t: "tx", at: [C[0] + 46, C[1] - 46], s: "H", fs, fw: 700, c: QC.sub, g, quick: true }
+  ];
+}
+/* cadena escrita en forma condensada: parts = [{lab}, {b:1|2|3}, ...] */
+function chain(parts, cx, y, o = {}) {
+  const fs = o.fs || 26, BL = o.bl || 34, g = o.g || "mol";
+  const wOf = (s) => fs * 0.6 * [...s].reduce((a, ch) => a + (/\d/.test(ch) ? 0.6 : 1), 0) + 2;
+  let tot = 0; parts.forEach((p) => (tot += p.lab ? wOf(p.lab) : BL));
+  let x = cx - tot / 2; const atoms = [], seq = [];
+  for (const p of parts) {
+    if (p.lab) { const w = wOf(p.lab); const a = { x: x + w / 2, y, lab: p.lab, fs }; atoms.push(a); seq.push({ t: "tx", at: [a.x, y], s: p.lab, fs, fw: 700, c: p.c || QC.ring, g, n: p.n, quick: !p.n }); x += w; }
+    else { const offs = p.b === 1 ? [0] : p.b === 2 ? [-4.5, 4.5] : [-7, 0, 7]; offs.forEach((dy, j) => seq.push({ t: "l", a: [x + 3, y + dy], b: [x + BL - 3, y + dy], c: QC.ring, w: 3, g, n: j === 0 ? p.n : undefined, quick: !(j === 0 && p.n) })); x += BL; }
+  }
+  return { atoms, seq, fs };
+}
+function ringBelow(atom, r, o = {}) {
+  const top = atom.y + atom.fs * 0.55, L = o.L || 30;
+  const H = hexagon(atom.x, top + L + r, r);
+  return { H, bond: { t: "l", a: [atom.x, top], b: H.v[0], c: QC.ring, w: 3.5, g: o.g || "mol", n: o.n } };
+}
+const chainNums = (atoms, idx, o = {}) => idx.map((i, k) => ({ t: "tx", at: [atoms[i].x, atoms[i].y - atoms[i].fs * 1.05], s: String(k + 1), fs: 18, fw: 800, c: QC.num, g: "num", n: k === 0 ? (o.n || "Se numeran los carbonos de la cadena.") : undefined, quick: true }));
+const nameBox = (s, sc, o = {}) => ({ t: "lbl", at: [sc.w / 2, sc.h - (o.dy || 42)], s, fs: o.fs || 26, fw: 700, c: QC.name, bc: QC.name, g: "name", n: o.n || "Se escribe el nombre.", avoid: false });
+const txt = (at, s, o = {}) => Object.assign({ t: "tx", at, s, fs: 24, fw: 700, c: QC.ring, g: "mol" }, o);
+function arrowIt(x0, x1, y, o = {}) {
+  return [{ t: "l", a: [x0, y], b: [x1 - 6, y], c: QC.ring, w: 3.5, g: "mol", n: o.n || "Flecha de reacción: de reactivos a productos." },
+    { t: "pf", d: `M${x1 - 18},${y - 9} L${x1},${y} L${x1 - 18},${y + 9} Z`, c: QC.ring, g: "mol", quick: true }];
+}
+
+/* ---------------- nombrador automático (anillo con sustituyentes) ---------------- */
+const PRINC = ["COOH", "CHO", "OH", "NH2"];
+const BASEN = { COOH: (p) => "ácido " + p + "benzoico", CHO: (p) => p + "benzaldehído", OH: (p) => p + "fenol", NH2: (p) => p + "anilina", none: (p) => p + "benceno" };
+const BASEW = { COOH: "ácido benzoico", CHO: "benzaldehído", OH: "fenol", NH2: "anilina" };
+const MULT = ["", "", "di", "tri", "tetra"];
+const cmpArr = (a, b) => { for (let i = 0; i < Math.min(a.length, b.length); i++) if (a[i] !== b[i]) return a[i] - b[i]; return a.length - b.length; };
+function numberings(S) {
+  const pos = S.map((g, i) => (g ? i : -1)).filter((i) => i >= 0);
+  const pr = PRINC.find((p) => S.includes(p)) || null;
+  const starts = pr ? [S.indexOf(pr)] : pos, out = [];
+  for (const s of starts) for (const dir of [1, -1]) {
+    const loc = (i) => ((((i - s) * dir) % 6) + 6) % 6 + 1;
+    const pre = pos.filter((i) => !(pr && i === s)).map((i) => ({ loc: loc(i), g: S[i], p: GR[S[i]].p }));
+    const set = pre.map((x) => x.loc).sort((a, b) => a - b);
+    const alpha = pre.slice().sort((a, b) => a.p.localeCompare(b.p, "es") || a.loc - b.loc).map((x) => x.loc);
+    out.push({ s, dir, pre, set, alpha, pr, n: pos.length });
+  }
+  return out;
+}
+function nameFrom(c) {
+  const groups = {}; c.pre.forEach((x) => (groups[x.p] = groups[x.p] || []).push(x.loc));
+  const keys = Object.keys(groups).sort((a, b) => a.localeCompare(b, "es"));
+  const useLoc = !(!c.pr && c.n === 1);
+  const prefix = keys.map((k) => { const L = groups[k].sort((a, b) => a - b); return (useLoc ? L.join(",") + "-" : "") + MULT[L.length] + k; }).join("-");
+  return BASEN[c.pr || "none"](prefix);
+}
+function nameRing(S) {
+  const all = numberings(S);
+  let best = null;
+  for (const c of all) if (!best || cmpArr(c.set, best.set) < 0 || (cmpArr(c.set, best.set) === 0 && cmpArr(c.alpha, best.alpha) < 0)) best = c;
+  const name = nameFrom(best);
+  // alias orto/meta/para para dos grupos
+  let alias = null; const pos = S.map((g, i) => (g ? i : -1)).filter((i) => i >= 0);
+  if (pos.length === 2) {
+    const d = Math.min(Math.abs(pos[0] - pos[1]), 6 - Math.abs(pos[0] - pos[1])), om = ["", "o", "m", "p"][d];
+    const prefs = best.pre.map((x) => x.p).sort((a, b) => a.localeCompare(b, "es"));
+    const pf = prefs.length === 2 && prefs[0] === prefs[1] ? "di" + prefs[0] : prefs.join("");
+    alias = BASEN[best.pr || "none"](om + "-" + pf);
+  }
+  return { name, alias, best, all };
+}
+
+/* ================================================================
+   Constructores de pasos
+   ================================================================ */
+function ringFigure(spec, o = {}) {
+  // spec: {subs:[[vértice, grupo, nota]], num:[inicio, sentido], name, a0, cx, cy, r}
+  const H = hexagon(o.cx || 450, o.cy || 300, o.r || 78, spec.a0 == null ? -90 : spec.a0);
+  let items = [...ringIt(H, { circle: spec.circle })];
+  const sub = () => spec.subs.flatMap(([k, key, note]) => (key === "CHOfull" ? choFull(H, k, { n: note }) : subIt(H, k, key, { n: note })));
+  if (spec.numFirst && spec.num) items = items.concat(numIt(H, spec.num[0], spec.num[1], { n: spec.numNote }), sub());
+  else items = items.concat(sub(), spec.num ? numIt(H, spec.num[0], spec.num[1], { n: spec.numNote }) : []);
+  if (spec.name) items.push(nameBox(spec.name, SC, { n: spec.nameNote }));
+  return { H, items };
+}
+const step = (title, kind, draw, html, extra) => Object.assign({ title, kind, draw, html, clear: true }, extra || {});
+
+/* ---------------- EXAMEN: punto 1, nombrar ---------------- */
+function examNombrar() {
+  const steps = [];
+  steps.push(step("Cómo se nombra un compuesto aromático", TAG.met, ringFigure({ subs: [], num: [0, 1], numFirst: true }).items,
+    K.Q("Antes de mirar cada compuesto, repasamos el método que sirve para todos.", "Todos los compuestos del punto 1 son un benceno (el hexágono) con uno o dos grupos pegados. El nombre dice qué grupos hay y dónde están.", "Nombrar cualquier derivado del benceno siguiendo siempre los mismos pasos.") +
+    `<ol><li><b>Encuentra el anillo</b>: el hexágono con los tres dobles enlaces es el <b>benceno</b>.</li><li><b>Identifica cada grupo</b> pegado al anillo (CH<sub>3</sub>, OH, COOH, Cl…).</li><li><b>¿Hay un grupo «jefe»?</b> Si hay COOH, CHO, OH o NH<sub>2</sub>, el compuesto toma un nombre especial (ácido benzoico, benzaldehído, fenol, anilina) y ese grupo es el carbono 1.</li><li><b>Numera</b> el anillo para que los grupos queden con los números más bajos.</li><li><b>Ordena</b> los grupos por orden alfabético y escribe el nombre: números, guion, grupo… y al final la base.</li></ol>` +
+    K.NOTE("Truco", "Si solo hay un grupo, no se pone número: «clorobenceno», no «1-clorobenceno».")));
+
+  // A
+  {
+    const f = ringFigure({ subs: [[0, "COOH", "En el carbono de arriba va el grupo –COOH (ácido carboxílico)."], [1, "OH", "En el carbono vecino va el grupo –OH (hidroxilo)."]], num: [0, 1], numNote: "Se numera desde el COOH (el grupo jefe) hacia el OH: el OH queda en el carbono 2.", name: "ácido 2-hidroxibenzoico" });
+    steps.push(step("A · Ácido 2-hidroxibenzoico (ácido salicílico)", TAG.nom, f.items,
+      K.Q("Nombramos el compuesto A: un benceno con –COOH y –OH en carbonos vecinos.", "Cuando el anillo tiene un –COOH, el compuesto es un <b>ácido benzoico</b>. El COOH manda sobre el OH, así que el OH se nombra como prefijo: <b>hidroxi</b>.", "Escribir el nombre correcto y reconocer el nombre común.") +
+      K.TB(["Parte", "Qué significa"], [["COOH en el anillo", "base: <b>ácido benzoico</b> (el COOH es el carbono 1)"], ["OH", "prefijo <b>hidroxi</b>"], ["OH en el carbono 2", "<b>2-</b> (posición orto, vecino del 1)"]]) +
+      K.ANS(`<p><b>Ácido 2-hidroxibenzoico</b> (ácido o-hidroxibenzoico). Nombre común: <b>ácido salicílico</b>, materia prima de la aspirina.</p>`) +
+      K.ERR("«Ácido 2-fenol» no es correcto: «fenol» es el nombre de un benceno con OH como grupo jefe; aquí el jefe es el COOH. Nunca se juntan dos bases en un nombre.")));
+  }
+  // B
+  {
+    const H = hexagon(450, 330, 78);
+    const items = [...ringIt(H), ...choFull(H, 0, { n: "En el carbono de arriba va un carbono unido a un oxígeno con doble enlace y a un hidrógeno: es el grupo aldehído –CHO." }), nameBox("benzaldehído", SC)];
+    steps.push(step("B · Benzaldehído", TAG.nom, items,
+      K.Q("Nombramos el compuesto B: un benceno con un grupo C(=O)H.", "Un carbono con doble enlace a O y un H es un <b>aldehído</b> (se escribe –CHO). Un benceno con –CHO se llama <b>benzaldehído</b>.", "Distinguir el aldehído del alcohol (–OH).") +
+      K.TB(["Grupo", "Cómo se ve", "Nombre con benceno"], [["–OH (alcohol/fenol)", "O unido con enlace sencillo a H", "fenol"], ["–CHO (aldehído)", "C con doble enlace a O y un H", "<b>benzaldehído</b>"], ["–COOH (ácido)", "C con =O y con –OH", "ácido benzoico"]]) +
+      K.ANS("<p><b>Benzaldehído</b> (olor a almendras).</p>") +
+      K.ERR("«Fenol» no es: el fenol tiene –OH pegado directamente al anillo. Aquí al anillo se pega un <b>carbono</b> que tiene el O con doble enlace: eso es aldehído.")));
+  }
+  // C
+  {
+    const f = ringFigure({ subs: [[1, "vinil", "Al anillo se pega un grupo –CH=CH₂ (dos carbonos con doble enlace): se llama vinilo."]], name: "estireno (vinilbenceno)" });
+    steps.push(step("C · Estireno (vinilbenceno)", TAG.nom, f.items,
+      K.Q("Nombramos el compuesto C: un benceno con –CH=CH<sub>2</sub>.", "El grupo CH=CH<sub>2</sub> tiene dos carbonos y un <b>doble enlace</b>: se llama <b>vinilo</b> (o etenilo). Benceno + vinilo = <b>vinilbenceno</b>, cuyo nombre común es <b>estireno</b>.", "No confundir con grupos de enlaces sencillos (metil, etil).") +
+      K.ANS("<p><b>Estireno</b> (vinilbenceno o feniletileno). Con él se fabrica el poliestireno (icopor).</p>") +
+      K.ERR("«Metilbenceno» no es: metilo es –CH<sub>3</sub> (un solo carbono, sin doble enlace). Metilbenceno es el tolueno. Aquí hay dos carbonos con doble enlace.")));
+  }
+  // D
+  {
+    const f = ringFigure({ subs: [[0, "tBu", "Al anillo se pega un carbono que tiene tres grupos CH₃: es el grupo terc-butilo (4 carbonos)."]], a0: 0, name: "terc-butilbenceno" });
+    steps.push(step("D · terc-Butilbenceno", TAG.nom, f.items,
+      K.Q("Nombramos el compuesto D: un benceno con un carbono que lleva tres CH<sub>3</sub>.", "Contamos carbonos del grupo: 1 central + 3 CH<sub>3</sub> = 4 carbonos (butilo). Como el carbono central está unido a otros tres carbonos, es un carbono terciario: <b>terc-butilo</b>.", "Reconocer los grupos ramificados más comunes.") +
+      K.TB(["Grupo", "Fórmula", "Carbonos"], [["isopropilo", "–CH(CH<sub>3</sub>)<sub>2</sub>", "3 (el central tiene 2 CH<sub>3</sub>)"], ["terc-butilo", "–C(CH<sub>3</sub>)<sub>3</sub>", "4 (el central tiene 3 CH<sub>3</sub>)"]]) +
+      K.ANS("<p><b>terc-Butilbenceno</b> (tert-butilbenceno). Nombre IUPAC sistemático: 2-metil-2-fenilpropano.</p>") +
+      K.ERR("Confundirlo con isopropilo: cuenta los CH<sub>3</sub> en el carbono central. Dos → isopropilo; tres → terc-butilo.")));
+  }
+  // E
+  {
+    const f = ringFigure({ subs: [[0, "C2H5", "Arriba va –CH₂CH₃: dos carbonos, grupo etilo."], [3, "iPr", "Abajo va –CH(CH₃)₂: tres carbonos, grupo isopropilo."]], num: [0, 1], numNote: "Etil e isopropil están en carbonos opuestos: 1 y 4. Etil va primero en el alfabeto (e antes que i), así que el etilo es el carbono 1.", name: "1-etil-4-isopropilbenceno" });
+    steps.push(step("E · 1-Etil-4-isopropilbenceno", TAG.nom, f.items,
+      K.Q("Nombramos el compuesto E: un benceno con dos grupos en lados opuestos.", "No hay grupo jefe (no hay COOH, CHO, OH ni NH<sub>2</sub>): la base es <b>benceno</b> y los dos grupos van como prefijos. Están en 1 y 4 (posición <b>para</b>). Empatan en números, así que decide el orden alfabético: <b>e</b>til antes que <b>i</b>sopropil.", "Practicar posiciones y orden alfabético.") +
+      K.TB(["Grupo", "Carbonos", "Prefijo", "Posición"], [["–CH<sub>2</sub>CH<sub>3</sub>", "2", "etil", "1"], ["–CH(CH<sub>3</sub>)<sub>2</sub>", "3", "isopropil", "4"]]) +
+      K.ANS("<p><b>1-Etil-4-isopropilbenceno</b> (p-etilisopropilbenceno).</p>") +
+      K.ERR("«Metilbenceno» no es: arriba no hay un CH<sub>3</sub> solo, hay CH<sub>2</sub>CH<sub>3</sub> (etilo), y además hay un segundo grupo abajo que también tiene que aparecer en el nombre.")));
+  }
+  return { kicker: "Punto 1", label: "Nombrar A–E", scene: SC, legend: LEG, statement: `<b class="lead">Punto 1</b>Nombre los siguientes compuestos aromáticos (A, B, C, D y E del examen).`, steps };
+}
+
+/* ---------------- EXAMEN: estructura del benceno ---------------- */
+function examBenceno() {
+  const steps = [];
+  const H = hexagon(450, 300, 92);
+  // fórmula completa C6H6
+  const full = [{ t: "pa", d: hexPath(H), c: QC.ring, w: 3.5, g: "mol", n: "Seis carbonos unidos en un anillo (hexágono)." }];
+  H.v.forEach((p, k) => full.push({ t: "tx", at: p, s: "C", fs: 26, fw: 800, c: QC.ring, g: "mol", quick: true }));
+  full.push({ t: "pa", d: dblPath(H, KEK1), c: QC.dbl, w: 3.5, g: "mol", n: "Tres dobles enlaces alternados." });
+  H.v.forEach((p, k) => { const d = [(p[0] - H.cx) / H.r, (p[1] - H.cy) / H.r]; const A = [p[0] + d[0] * 18, p[1] + d[1] * 18], B = [p[0] + d[0] * 48, p[1] + d[1] * 48]; full.push({ t: "l", a: A, b: B, c: QC.gray, w: 3, g: "mol", n: k === 0 ? "Cada carbono tiene un hidrógeno." : undefined, quick: k > 0 }); full.push({ t: "tx", at: [p[0] + d[0] * 64, p[1] + d[1] * 64], s: "H", fs: 26, fw: 800, c: QC.sub, g: "mol", quick: true }); });
+  full.push(nameBox("C6H6 · benceno", SC));
+  steps.push(step("La fórmula: C₆H₆", TAG.teo, full,
+    K.Q("Dibujamos el benceno con todos sus átomos.", "El benceno tiene 6 carbonos y 6 hidrógenos (C<sub>6</sub>H<sub>6</sub>). Los carbonos forman un anillo de seis lados y cada uno tiene un hidrógeno.", "Saber qué representa el hexágono.") +
+    `<p>Cada carbono forma 4 enlaces: uno con cada carbono vecino, uno con su H y el cuarto es el doble enlace.</p>`));
+  steps.push(step("Cómo se dibuja abreviado", TAG.teo, ringIt(H).concat([nameBox("forma abreviada", SC)]),
+    K.Q("Quitamos las letras C y H.", "En química orgánica cada esquina del hexágono es un carbono y los hidrógenos no se escriben: se sobreentienden.", "Dibujar rápido, como en el examen.") +
+    K.NOTE("Regla de oro", "Si en una esquina aparece un grupo (Cl, CH<sub>3</sub>, OH…), ese grupo reemplaza al H de ese carbono.")));
+  const H1 = hexagon(260, 290, 82), H2 = hexagon(640, 290, 82);
+  steps.push(step("Resonancia: dos formas de Kekulé", TAG.teo,
+    [...ringIt(H1, { n1: "Primera forma de Kekulé.", n2: "Dobles enlaces en una posición." }), txt([450, 290], "⟷", { fs: 44, c: QC.dbl, n: "La flecha de doble punta indica resonancia." }), ...ringIt(H2, { kek2: true, n1: "Segunda forma de Kekulé.", n2: "Los dobles enlaces corridos un lugar." }), nameBox("estructuras resonantes", SC)],
+    K.Q("Mostramos las dos formas de Kekulé.", "Los dobles enlaces se pueden dibujar en dos posiciones. En la realidad el benceno no salta entre ellas: es una mezcla de las dos (híbrido de resonancia).", "Explicar por qué todos los enlaces del benceno son iguales.")));
+  steps.push(step("El híbrido: el círculo", TAG.teo, ringIt(H, { circle: true }).concat([nameBox("híbrido de resonancia", SC)]),
+    K.Q("Dibujamos el benceno con un círculo.", "Los 6 electrones de los dobles enlaces (electrones π) no están quietos entre dos carbonos: se reparten por todo el anillo (están <b>deslocalizados</b>). El círculo representa esa nube.", "Saber que el hexágono con círculo y el de tres dobles enlaces son el mismo compuesto.")));
+  steps.push(step("Respuesta para el examen", TAG.teo, ringIt(H, { circle: true }).concat([nameBox("C6H6", SC)]),
+    K.Q("Escribimos la explicación como se pide en el examen.", "Es la pregunta teórica del examen («explique brevemente la estructura del benceno»).", "Tener una respuesta corta y completa.") +
+    K.ANS(`<p>El benceno (C<sub>6</sub>H<sub>6</sub>) es un anillo <b>plano</b> de seis carbonos, cada uno unido a un hidrógeno, con ángulos de <b>120°</b> (carbonos con hibridación sp<sup>2</sup>). Kekulé lo representó con tres dobles enlaces alternados, pero los seis enlaces C–C miden lo mismo (1,39 Å, entre un enlace sencillo de 1,54 Å y uno doble de 1,34 Å). Esto se explica por <b>resonancia</b>: los 6 electrones π están <b>deslocalizados</b> en todo el anillo, por eso se dibuja con un círculo. Esa deslocalización lo hace muy <b>estable</b> (aromático): por eso reacciona por <b>sustitución</b> (cambia un H por otro átomo) y no por adición como los alquenos.</p>`)));
+  return { kicker: "Teoría del examen", label: "Estructura del benceno", scene: SC, legend: LEG, statement: `<b class="lead">Pregunta</b>Explique brevemente la estructura del benceno.`, steps };
+}
+
+/* ---------------- EXAMEN: punto 10-3, dibujar ---------------- */
+const parts = (rows) => K.TB(["Parte del nombre", "Qué significa"], rows);
+function ringDraw(letter, name, subs, num, partsRows, extra) {
+  const f = ringFigure({ subs, num, numFirst: true, name, numNote: extra && extra.numNote });
+  return step(`${letter}) ${name}`, TAG.dib, f.items,
+    K.Q(`Dibujamos ${name}.`, extra && extra.por ? extra.por : "Se dibuja el benceno, se numeran sus carbonos y en cada número que dice el nombre se pega el grupo.", "Pasar del nombre a la estructura sin equivocarse de posición.") +
+    parts(partsRows) + (extra && extra.after ? extra.after : ""));
+}
+function examDibujar1() {
+  const steps = [];
+  steps.push(step("Cómo se dibuja a partir del nombre", TAG.met, ringFigure({ subs: [], num: [0, 1], numFirst: true }).items,
+    K.Q("Repasamos el método para dibujar.", "El nombre se lee al revés: primero la <b>base</b> (al final del nombre), después los <b>grupos</b> con sus números.", "Dibujar los 22 compuestos del punto 10-3.") +
+    `<ol><li>Lee el final del nombre: <b>benceno</b>, fenol, anilina, ácido benzoico… Dibuja el hexágono con tres dobles enlaces.</li><li>Si la base es fenol, anilina, ácido benzoico o benzaldehído, pon su grupo (OH, NH<sub>2</sub>, COOH, CHO) en el carbono 1.</li><li>Numera las esquinas del 1 al 6 siguiendo la vuelta.</li><li>Pega cada grupo en el número que indica el nombre.</li><li>Las esquinas sin grupo tienen un H que no se escribe.</li></ol>` +
+    K.TB(["Prefijo", "Grupo"], [["metil", "–CH<sub>3</sub>"], ["etil", "–CH<sub>2</sub>CH<sub>3</sub>"], ["cloro / bromo", "–Cl / –Br"], ["nitro", "–NO<sub>2</sub>"], ["amino", "–NH<sub>2</sub>"], ["fenil", "el benceno como grupo (–C<sub>6</sub>H<sub>5</sub>)"]]) +
+    K.NOTE("Orto, meta, para", "o- = posiciones 1,2 (vecinos) · m- = 1,3 (uno de por medio) · p- = 1,4 (opuestos).")));
+  // a) 3-fenilpentano
+  {
+    const c = chain([{ lab: "CH3", n: "Se escribe la cadena de 5 carbonos (pent-), con enlaces sencillos (-ano)." }, { b: 1 }, { lab: "CH2" }, { b: 1 }, { lab: "CH" }, { b: 1 }, { lab: "CH2" }, { b: 1 }, { lab: "CH3" }], 450, 150);
+    const rb = ringBelow(c.atoms[2], 70, { n: "Del carbono 3 sale un enlace hacia el benceno (fenil)." });
+    const items = [...c.seq, ...chainNums(c.atoms, [0, 1, 2, 3, 4]), rb.bond, ...ringIt(rb.H, { n1: "Se dibuja el anillo del fenilo.", n2: N2 }), nameBox("3-fenilpentano", SC)];
+    steps.push(step("a) 3-fenilpentano", TAG.dib, items,
+      K.Q("Dibujamos 3-fenilpentano.", "Aquí la base es <b>pentano</b> (cadena de 5 carbonos) y el benceno es solo un grupo: <b>fenil</b>. El 3 dice que el fenil va en el carbono 3 de la cadena.", "Reconocer cuándo el benceno es el grupo y no la base.") +
+      parts([["pent-", "5 carbonos"], ["-ano", "solo enlaces sencillos"], ["fenil", "benceno como grupo (C<sub>6</sub>H<sub>5</sub>–)"], ["3-", "en el carbono 3"]]) +
+      K.NOTE("Hidrógenos", "El carbono 3 tiene el fenil, por eso queda CH (y no CH<sub>2</sub>): cada carbono siempre suma 4 enlaces.")));
+  }
+  steps.push(ringDraw("b", "1,2,4-trimetilbenceno", [[0, "CH3", "Metilo en el carbono 1."], [1, "CH3", "Metilo en el carbono 2."], [3, "CH3", "Metilo en el carbono 4."]], [0, 1],
+    [["benceno", "la base: el anillo"], ["tri-", "tres grupos iguales"], ["metil", "–CH<sub>3</sub>"], ["1,2,4-", "en los carbonos 1, 2 y 4"]]));
+  steps.push(ringDraw("c", "1,2,3-tribromobenceno (vecinal)", [[5, "Br", "Bromo en el carbono 1."], [0, "Br", "Bromo en el carbono 2."], [1, "Br", "Bromo en el carbono 3."]], [5, 1],
+    [["vecinal (vec-)", "los tres grupos uno al lado del otro: 1,2,3"], ["tri-", "tres"], ["bromo", "–Br"]],
+    { after: K.NOTE("Vecinal, asimétrico y simétrico", "Con tres grupos iguales: <b>vecinal</b> = 1,2,3 · <b>asimétrico</b> = 1,2,4 · <b>simétrico</b> = 1,3,5.") }));
+  steps.push(ringDraw("d", "m-xileno (1,3-dimetilbenceno)", [[0, "CH3", "Metilo en el carbono 1."], [2, "CH3", "Metilo en el carbono 3 (meta)."]], [0, 1],
+    [["xileno", "nombre común del dimetilbenceno"], ["m- (meta)", "posiciones 1 y 3"]], { after: K.NOTE("Los tres xilenos", "o-xileno (1,2), m-xileno (1,3) y p-xileno (1,4).") }));
+  steps.push(ringDraw("e", "2-nitro-1,3-dimetilbenceno", [[5, "CH3", "Metilo en el carbono 1."], [0, "NO2", "Grupo nitro (–NO₂) en el carbono 2."], [1, "CH3", "Metilo en el carbono 3."]], [5, 1],
+    [["1,3-dimetil", "dos CH<sub>3</sub> en 1 y 3"], ["2-nitro", "–NO<sub>2</sub> en el 2, en medio de los dos metilos"]],
+    { after: K.NOTE("Nombre IUPAC", "Por orden alfabético se escribe <b>1,3-dimetil-2-nitrobenceno</b> (metil antes que nitro). Es el mismo compuesto.") }));
+  {
+    const c = chain([{ lab: "CH", n: "Se escribe la cadena de 4 carbonos (buta-)." }, { b: 2, n: "Doble enlace entre C1 y C2." }, { lab: "CH" }, { b: 1 }, { lab: "CH" }, { b: 2, n: "Doble enlace entre C3 y C4 (1,3-dieno)." }, { lab: "CH" }], 450, 150);
+    const r1 = ringBelow(c.atoms[0], 62, { n: "Fenil en el carbono 1." }), r2 = ringBelow(c.atoms[3], 62, { n: "Fenil en el carbono 4." });
+    const items = [...c.seq, ...chainNums(c.atoms, [0, 1, 2, 3]), r1.bond, ...ringIt(r1.H, { n1: "Anillo del primer fenilo.", n2: "" }), r2.bond, ...ringIt(r2.H, { n1: "Anillo del segundo fenilo.", n2: "" }), nameBox("1,4-difenil-1,3-butadieno", SC)];
+    steps.push(step("f) 1,4-difenil-1,3-butadieno", TAG.dib, items,
+      K.Q("Dibujamos 1,4-difenil-1,3-butadieno.", "La base es <b>butadieno</b>: 4 carbonos (but-) con dos dobles enlaces (-dieno) que empiezan en el carbono 1 y en el 3. Los dos fenilos van en los extremos (1 y 4).", "Leer nombres con dobles enlaces y fenilos.") +
+      parts([["but-", "4 carbonos"], ["1,3-dieno", "dobles enlaces en C1=C2 y C3=C4"], ["1,4-difenil", "un benceno en el C1 y otro en el C4"]])));
+  }
+  steps.push(ringDraw("g", "isopropilbenceno (cumeno)", [[0, "iPr", "Grupo isopropilo: un CH unido al anillo y a dos CH₃."]], null,
+    [["isopropil", "–CH(CH<sub>3</sub>)<sub>2</sub>: 3 carbonos, unido por el del medio"], ["cumeno", "nombre común"]]));
+  steps.push(ringDraw("h", "anilina", [[0, "NH2", "Grupo amino (–NH₂) pegado al anillo."]], null, [["anilina", "benceno + –NH<sub>2</sub> (aminobenceno)"]]));
+  steps.push(ringDraw("i", "ácido benzoico", [[0, "COOH", "Grupo carboxilo (–COOH) pegado al anillo."]], null, [["ácido …oico", "tiene –COOH"], ["benzoico", "el COOH está sobre un benceno"]]));
+  steps.push(ringDraw("j", "estireno", [[1, "vinil", "Grupo vinilo (–CH=CH₂) pegado al anillo."]], null, [["estireno", "nombre común del vinilbenceno o feniletileno"], ["vinil", "–CH=CH<sub>2</sub> (2 carbonos con doble enlace)"]]));
+  {
+    const c = chain([{ lab: "C", n: "Cadena de 2 carbonos: C≡CH." }, { b: 3, n: "Triple enlace (acetileno = etino)." }, { lab: "CH" }], 450, 150);
+    const rb = ringBelow(c.atoms[0], 72, { n: "El fenilo va en el carbono del triple enlace." });
+    steps.push(step("k) fenilacetileno", TAG.dib, [...c.seq, rb.bond, ...ringIt(rb.H), nameBox("fenilacetileno (etinilbenceno)", SC)],
+      K.Q("Dibujamos fenilacetileno.", "El acetileno es H–C≡C–H (etino, triple enlace). Se cambia uno de sus H por un fenilo.", "Recordar que acetileno = triple enlace.") +
+      parts([["acetileno", "HC≡CH (etino)"], ["fenil", "benceno como grupo"]]) + K.NOTE("Otro nombre", "Etinilbenceno.")));
+  }
+  return { kicker: "Punto 10-3 (1/2)", label: "Dibujar a–k", scene: SC, legend: LEG, statement: `<b class="lead">Punto 10-3</b>Escriba la fórmula estructural de cada compuesto (a a la k).`, steps };
+}
+function examDibujar2() {
+  const steps = [];
+  {
+    const c = chain([{ lab: "CH2", n: "Cadena de dos carbonos (etano)." }, { b: 1 }, { lab: "CH2" }, { b: 1 }, { lab: "Cl", c: QC.sub, n: "Cloro en el carbono 2." }], 450, 150);
+    const rb = ringBelow(c.atoms[0], 72, { n: "Fenilo en el carbono 1." });
+    steps.push(step("l) 2-cloro-1-feniletano", TAG.dib, [...c.seq, ...chainNums(c.atoms, [0, 1]), rb.bond, ...ringIt(rb.H), nameBox("2-cloro-1-feniletano", SC)],
+      K.Q("Dibujamos 2-cloro-1-feniletano.", "La base es <b>etano</b> (2 carbonos). En el carbono 1 va el fenilo y en el carbono 2 el cloro.", "Ubicar dos grupos en una cadena corta.") +
+      parts([["etano", "CH<sub>3</sub>–CH<sub>3</sub>, 2 carbonos"], ["1-fenil", "benceno en el C1"], ["2-cloro", "Cl en el C2"]]) + K.NOTE("Nombre IUPAC actual", "(2-cloroetil)benceno.")));
+  }
+  steps.push(ringDraw("m", "p-dinitrobenceno", [[0, "NO2", "Nitro en el carbono 1."], [3, "NO2", "Nitro en el carbono 4 (para: el opuesto)."]], [0, 1], [["di-", "dos"], ["nitro", "–NO<sub>2</sub>"], ["p- (para)", "1 y 4: lados opuestos"]], { after: K.NOTE("IUPAC", "1,4-dinitrobenceno.") }));
+  steps.push(ringDraw("n", "o-clorobromobenceno", [[0, "Br", "Bromo en el carbono 1 (bromo va antes que cloro en el alfabeto)."], [1, "Cl", "Cloro en el carbono 2 (orto: el vecino)."]], [0, 1], [["o- (orto)", "posiciones vecinas: 1 y 2"], ["cloro, bromo", "–Cl y –Br"]], { after: K.NOTE("IUPAC", "1-bromo-2-clorobenceno.") }));
+  steps.push(ringDraw("o", "ácido m-aminobenzoico", [[0, "COOH", "El COOH (ácido benzoico) va en el carbono 1."], [2, "NH2", "Amino en el carbono 3 (meta)."]], [0, 1], [["ácido benzoico", "base: COOH en el C1"], ["m-amino", "–NH<sub>2</sub> en el 3"]], { after: K.NOTE("IUPAC", "ácido 3-aminobenzoico.") }));
+  steps.push(ringDraw("p", "p-dietilbenceno", [[0, "C2H5", "Etilo en el carbono 1."], [3, "C2H5", "Etilo en el carbono 4."]], [0, 1], [["di-", "dos"], ["etil", "–CH<sub>2</sub>CH<sub>3</sub>"], ["p-", "1 y 4"]], { after: K.NOTE("IUPAC", "1,4-dietilbenceno.") }));
+  steps.push(ringDraw("q", "o-clorobenzaldehído", [[0, "CHO", "El –CHO (benzaldehído) va en el carbono 1."], [1, "Cl", "Cloro en el carbono 2 (orto)."]], [0, 1], [["benzaldehído", "base: –CHO en el C1"], ["o-cloro", "Cl en el vecino"]], { after: K.NOTE("IUPAC", "2-clorobenzaldehído.") }));
+  steps.push(ringDraw("r", "ácido tereftálico", [[0, "COOH", "Un COOH en el carbono 1."], [3, "COOH", "Otro COOH en el carbono 4."]], [0, 1], [["ácido tereftálico", "nombre común del ácido benceno-1,4-dicarboxílico (dos COOH en para)"]], { after: K.NOTE("Los tres ácidos ftálicos", "ftálico (1,2), isoftálico (1,3) y tereftálico (1,4). El tereftálico se usa para hacer el plástico PET.") }));
+  steps.push(ringDraw("s", "1,2,4-trinitrobenceno", [[0, "NO2", "Nitro en el carbono 1."], [1, "NO2", "Nitro en el carbono 2."], [3, "NO2", "Nitro en el carbono 4."]], [0, 1], [["tri-", "tres"], ["nitro", "–NO<sub>2</sub>"], ["1,2,4-", "posiciones"]]));
+  steps.push(ringDraw("t", "2,4,6-trinitrotolueno (TNT)", [[0, "CH3", "El CH₃ del tolueno va en el carbono 1."], [1, "NO2", "Nitro en el carbono 2."], [3, "NO2", "Nitro en el carbono 4."], [5, "NO2", "Nitro en el carbono 6."]], [0, 1],
+    [["tolueno", "base: metilbenceno, el CH<sub>3</sub> es el C1"], ["2,4,6-trinitro", "tres –NO<sub>2</sub> en 2, 4 y 6"]], { after: K.NOTE("Dato", "Es el explosivo TNT.") }));
+  steps.push(ringDraw("u", "3-bromo-4-nitroanilina", [[0, "NH2", "El NH₂ (anilina) va en el carbono 1."], [2, "Br", "Bromo en el carbono 3."], [3, "NO2", "Nitro en el carbono 4."]], [0, 1], [["anilina", "base: –NH<sub>2</sub> en el C1"], ["3-bromo", "Br en el 3"], ["4-nitro", "NO<sub>2</sub> en el 4"]]));
+  steps.push(ringDraw("v", "5-cloro-2-bromonitrobenceno", [[0, "NO2", "El NO₂ del nitrobenceno va en el carbono 1."], [1, "Br", "Bromo en el carbono 2."], [4, "Cl", "Cloro en el carbono 5."]], [0, 1],
+    [["nitrobenceno", "base del nombre: NO<sub>2</sub> en el C1"], ["2-bromo", "Br en el 2"], ["5-cloro", "Cl en el 5"]],
+    { after: K.NOTE("Nombre IUPAC", "El nitro no es un grupo jefe, así que hoy se nombra <b>1-bromo-4-cloro-2-nitrobenceno</b>. Es el mismo compuesto que el del examen.") }));
+  return { kicker: "Punto 10-3 (2/2)", label: "Dibujar l–v", scene: SC, legend: LEG, statement: `<b class="lead">Punto 10-3</b>Escriba la fórmula estructural de cada compuesto (l a la v).`, steps };
+}
+
+/* ---------------- reacciones ---------------- */
+function rxFigure(R, o = {}) {
+  // R: {reag, cat, prod:{key|sat}, by, names:[benceno, reactivo, producto, subproducto], ask}
+  const it = [], y = 200, H1 = hexagon(110, y, 52, 0);
+  it.push(...ringIt(H1, { n1: "Benceno: el reactivo orgánico.", n2: "", quick: o.quick }));
+  it.push(txt([205, y], "+", { fs: 34, quick: true }));
+  const rw = Math.max(70, R.reag.length * 13), rx = 215 + rw / 2 + 12;
+  if (o.hide === "reag") it.push({ t: "lbl", at: [rx, y], s: "  ?  ", fs: 30, c: QC.hl, bc: QC.hl, g: "mol" });
+  else it.push(txt([rx, y], R.reag, { fs: R.reag.length > 8 ? 21 : 26, c: QC.sub, n: o.quick ? undefined : `Segundo reactivo: ${R.names[1]}.`, quick: o.quick }));
+  const x0 = rx + rw / 2 + 20, x1 = x0 + 190;
+  it.push(...arrowIt(x0, x1, y, { n: o.quick ? undefined : "Flecha de reacción." }));
+  if (o.hide !== "cat") it.push(txt([(x0 + x1) / 2, y - 28], R.cat, { fs: 21, c: QC.dbl, n: o.quick ? undefined : `Encima de la flecha: ${R.catTxt}.`, quick: o.quick }));
+  else it.push({ t: "lbl", at: [(x0 + x1) / 2, y - 30], s: "?", fs: 24, c: QC.hl, bc: QC.hl, g: "mol" });
+  const cx = x1 + 95;
+  if (o.hide === "prod") it.push({ t: "lbl", at: [cx + 20, y], s: "  ?  ", fs: 34, c: QC.hl, bc: QC.hl, g: "mol" });
+  else {
+    const H2 = hexagon(cx, y, 52, 0);
+    if (R.prod.sat) { it.push(...ringIt(H2, { sat: true, n1: o.quick ? undefined : "Producto: el anillo pierde los dobles enlaces.", quick: o.quick })); for (let k = 0; k < 6; k++) it.push(...subIt(H2, k, "Cl", { L: 22, fs: 18, quick: true })); }
+    else { it.push(...ringIt(H2, { n1: o.quick ? undefined : "Producto: el mismo anillo…", n2: "", quick: o.quick })); it.push(...subIt(H2, 0, R.prod.key, { n: o.quick ? undefined : `…con ${R.prod.what} donde antes había un H.`, fs: 24, L: 34 })); }
+  }
+  if (R.by) { it.push(txt([cx + 165, y], "+", { fs: 34, quick: true })); it.push(txt([cx + 225, y], R.by, { fs: 26, c: QC.sub, n: o.quick ? undefined : `Subproducto: ${R.names[3]}.`, quick: o.quick })); }
+  const gn = (x, y2, s) => ({ t: "tx", at: [x, y2], s, fs: 17, fw: 600, c: QC.gray, g: "name", quick: true });
+  it.push(gn(110, 300, R.names[0]), gn(rx, 334, o.hide === "reag" ? "" : R.names[1]), gn((x0 + x1) / 2, y + 26, o.hide === "cat" ? "" : R.catName), gn(cx + 10, 300, o.hide === "prod" ? "" : R.names[2]));
+  if (R.by) it.push(gn(cx + 225, 334, R.names[3]));
+  if (!o.quick) it.push({ t: "lbl", at: [SCR.w / 2, 420], s: R.type, fs: 22, fw: 700, c: QC.name, bc: QC.name, g: "name", n: "Tipo de reacción.", avoid: false });
+  return it;
+}
+const RX = {
+  brom: { reag: "Br2", cat: "FeBr3", catTxt: "el catalizador FeBr₃ (bromuro de hierro III)", catName: "bromuro de hierro (III)", prod: { key: "Br", what: "un bromo" }, by: "HBr", names: ["benceno", "bromo", "bromobenceno", "bromuro de hidrógeno"], type: "Sustitución electrofílica: halogenación (bromación)", prodName: "bromobenceno" },
+  clor: { reag: "Cl2", cat: "FeCl3", catTxt: "el catalizador FeCl₃ (cloruro de hierro III)", catName: "cloruro de hierro (III)", prod: { key: "Cl", what: "un cloro" }, by: "HCl", names: ["benceno", "cloro", "clorobenceno", "cloruro de hidrógeno"], type: "Sustitución electrofílica: halogenación (cloración)", prodName: "clorobenceno" },
+  luz: { reag: "3 Cl2", cat: "luz UV", catTxt: "luz ultravioleta (sin catalizador)", catName: "luz", prod: { sat: true }, by: null, names: ["benceno", "cloro", "hexaclorociclohexano", ""], type: "Adición radicalaria (por luz)", prodName: "1,2,3,4,5,6-hexaclorociclohexano" },
+  nitr: { reag: "HNO3", cat: "H2SO4", catTxt: "ácido sulfúrico concentrado (catalizador)", catName: "ácido sulfúrico", prod: { key: "NO2", what: "un grupo nitro (–NO₂)" }, by: "H2O", names: ["benceno", "ácido nítrico", "nitrobenceno", "agua"], type: "Sustitución electrofílica: nitración", prodName: "nitrobenceno" },
+  sulf: { reag: "SO3", cat: "H2SO4", catTxt: "ácido sulfúrico (ácido sulfúrico fumante = H₂SO₄ + SO₃)", catName: "ácido sulfúrico", prod: { key: "SO3H", what: "un grupo –SO₃H" }, by: null, names: ["benceno", "trióxido de azufre", "ácido bencenosulfónico", ""], type: "Sustitución electrofílica: sulfonación", prodName: "ácido bencenosulfónico" },
+  metil: { reag: "CH3Cl", cat: "AlCl3", catTxt: "el catalizador AlCl₃ (cloruro de aluminio)", catName: "cloruro de aluminio", prod: { key: "CH3", what: "un metilo" }, by: "HCl", names: ["benceno", "clorometano", "tolueno (metilbenceno)", "cloruro de hidrógeno"], type: "Alquilación de Friedel-Crafts", prodName: "tolueno" },
+  etil: { reag: "CH3CH2Cl", cat: "AlCl3", catTxt: "el catalizador AlCl₃", catName: "cloruro de aluminio", prod: { key: "C2H5", what: "un etilo" }, by: "HCl", names: ["benceno", "cloroetano", "etilbenceno", "cloruro de hidrógeno"], type: "Alquilación de Friedel-Crafts", prodName: "etilbenceno" },
+  iprop: { reag: "CH3–CHCl–CH3", cat: "AlCl3", catTxt: "el catalizador AlCl₃ (cloruro de aluminio)", catName: "cloruro de aluminio", prod: { key: "iPr", what: "un isopropilo" }, by: "HCl", names: ["benceno", "2-cloropropano", "isopropilbenceno (cumeno)", "cloruro de hidrógeno"], type: "Alquilación de Friedel-Crafts", prodName: "isopropilbenceno (cumeno)" },
+  acil: { reag: "CH3COCl", cat: "AlCl3", catTxt: "el catalizador AlCl₃", catName: "cloruro de aluminio", prod: { key: "COCH3", what: "un grupo acetilo (–COCH₃)" }, by: "HCl", names: ["benceno", "cloruro de acetilo", "acetofenona", "cloruro de hidrógeno"], type: "Acilación de Friedel-Crafts", prodName: "acetofenona" }
+};
+function examReacciones() {
+  const steps = [];
+  steps.push(step("Cómo se completa una reacción del benceno", TAG.met, rxFigure(RX.brom),
+    K.Q("Repasamos qué le pasa al benceno cuando reacciona.", "Como el benceno es muy estable, casi siempre <b>cambia un H del anillo por otro grupo</b> y el anillo se conserva (sustitución). El H que sale se une al resto del reactivo y forma un subproducto (HBr, HCl, H<sub>2</sub>O).", "Saber qué escribir en cada espacio: reactivo, catalizador, producto y subproducto.") +
+    `<ol><li>Mira qué grupo nuevo tiene el producto (Br, NO<sub>2</sub>, un grupo alquilo…).</li><li>El reactivo es la sustancia que trae ese grupo (Br<sub>2</sub>, HNO<sub>3</sub>, un cloruro de alquilo).</li><li>Encima de la flecha va el catalizador.</li><li>Al otro lado va el subproducto: el H que salió del anillo + lo que sobra del reactivo.</li><li>Escribe el nombre de cada sustancia.</li></ol>`));
+  const rxStep = (title, R, html) => step(title, TAG.rx, rxFigure(R), html);
+  steps.push(rxStep("Reacción 1 · Bromación", RX.brom,
+    K.Q("Completamos: benceno + ? → bromobenceno.", "El producto tiene un <b>Br</b> en lugar de un H, así que el reactivo es el <b>bromo, Br<sub>2</sub></b>. Un Br entra al anillo y el otro sale con el H como <b>HBr</b>. Necesita catalizador <b>FeBr<sub>3</sub></b>.", "Escribir la reacción completa y nombrar todo.") +
+    K.ANS(`<p>C<sub>6</sub>H<sub>6</sub> + Br<sub>2</sub> —(FeBr<sub>3</sub>)→ C<sub>6</sub>H<sub>5</sub>Br + HBr</p><p>benceno + bromo → <b>bromobenceno</b> + bromuro de hidrógeno (ácido bromhídrico)</p>`) +
+    K.ERR("Poner «Cl» como reactivo: si entra cloro sale clorobenceno, no bromobenceno. El átomo que aparece en el producto es el que tiene que estar en el reactivo, y los halógenos van como moléculas: Br<sub>2</sub>, Cl<sub>2</sub>.")));
+  steps.push(rxStep("Reacción 2 · Cl₂ con luz", RX.luz,
+    K.Q("Completamos: benceno + Cl<sub>2</sub> con luz.", "Con <b>luz ultravioleta y sin catalizador</b> el cloro no sustituye: se <b>suma</b> a los tres dobles enlaces. Entran 6 átomos de Cl (3 moléculas de Cl<sub>2</sub>) y el anillo queda sin dobles enlaces.", "Diferenciar sustitución (con catalizador) de adición (con luz).") +
+    K.ANS(`<p>C<sub>6</sub>H<sub>6</sub> + 3 Cl<sub>2</sub> —(luz UV)→ C<sub>6</sub>H<sub>6</sub>Cl<sub>6</sub></p><p>benceno + cloro → <b>1,2,3,4,5,6-hexaclorociclohexano</b> (el insecticida lindano). No hay subproducto.</p>`) +
+    K.NOTE("Si el profesor la tomó como sustitución", "Con catalizador FeCl<sub>3</sub> (sin luz) sería: benceno + Cl<sub>2</sub> → <b>clorobenceno</b> + HCl. Escribe la de la luz y, si quieres, menciona la diferencia.") +
+    K.ERR("Dibujar «Cl<sub>2</sub>» pegado al anillo: al anillo nunca se pega una molécula Cl<sub>2</sub>; se pegan átomos de Cl, cada uno con su enlace.")));
+  steps.push(rxStep("Reacción 3 · Nitración", RX.nitr,
+    K.Q("Completamos: benceno + HNO<sub>3</sub>.", "El ácido nítrico, con ácido sulfúrico como catalizador, cambia un H del anillo por un grupo <b>nitro (–NO<sub>2</sub>)</b>. El H que sale y el OH del ácido forman <b>agua</b>.", "Escribir el producto con el grupo nitro bien escrito.") +
+    K.ANS(`<p>C<sub>6</sub>H<sub>6</sub> + HNO<sub>3</sub> —(H<sub>2</sub>SO<sub>4</sub>)→ C<sub>6</sub>H<sub>5</sub>NO<sub>2</sub> + H<sub>2</sub>O</p><p>benceno + ácido nítrico → <b>nitrobenceno</b> + agua</p>`) +
+    K.ERR("Pegar «HNO<sub>3</sub>» o «ANO<sub>3</sub>» completo al anillo: al anillo solo entra el <b>NO<sub>2</sub></b>; el H y el O que sobran salen como H<sub>2</sub>O.")));
+  steps.push(rxStep("Reacción 4 · Alquilación de Friedel-Crafts", RX.iprop,
+    K.Q("Completamos: benceno + ? → isopropilbenceno.", "El producto tiene un grupo <b>isopropilo</b>, –CH(CH<sub>3</sub>)<sub>2</sub>. Ese grupo lo trae un cloruro de alquilo con 3 carbonos y el Cl en el carbono del medio: el <b>2-cloropropano</b>. Con catalizador <b>AlCl<sub>3</sub></b>, el Cl sale con el H del anillo como <b>HCl</b>.", "Reconocer la alquilación de Friedel-Crafts.") +
+    K.ANS(`<p>C<sub>6</sub>H<sub>6</sub> + CH<sub>3</sub>–CHCl–CH<sub>3</sub> —(AlCl<sub>3</sub>)→ C<sub>6</sub>H<sub>5</sub>–CH(CH<sub>3</sub>)<sub>2</sub> + HCl</p><p>benceno + 2-cloropropano → <b>isopropilbenceno (cumeno)</b> + cloruro de hidrógeno</p>`) +
+    K.ERR("Poner «CH<sub>3</sub>» como reactivo: un CH<sub>3</sub> suelto no existe como sustancia y daría tolueno (un solo carbono). El producto tiene 3 carbonos en la cadena, así que el reactivo también.")));
+  return { kicker: "Punto 0-5", label: "Completar reacciones", scene: SCR, legend: LEG, statement: `<b class="lead">Punto 0-5</b>Complete las siguientes reacciones y dé el nombre de cada una de las sustancias químicas que intervienen en ellas.`, steps };
+}
+
+/* ================================================================
+   APRENDE DESDE CERO
+   ================================================================ */
+function aprendeDibujar() {
+  const H = hexagon(450, 300, 92), steps = [];
+  steps.push(step("Paso 1: el hexágono", TAG.teo, ringIt(H, { sat: true, n1: "Seis líneas iguales que forman un hexágono (mejor si empiezas por arriba)." }),
+    K.Q("Dibujamos un hexágono con una punta hacia arriba.", "Cada esquina representa un átomo de carbono. Son 6 esquinas: 6 carbonos.", "Tener la base de todos los compuestos aromáticos.") +
+    K.NOTE("A mano", "Haz una «V» invertida arriba, baja dos líneas verticales paralelas y cierra con otra «V» abajo.")));
+  steps.push(step("Paso 2: los tres dobles enlaces", TAG.teo, ringIt(H),
+    K.Q("Agregamos tres líneas por dentro, alternadas.", "El benceno tiene 3 dobles enlaces, uno sí y uno no. Se dibujan como una segunda línea por dentro del hexágono.", "Que el hexágono sea benceno y no ciclohexano.") +
+    K.NOTE("Ojo", "Un hexágono sin dobles enlaces es <b>ciclohexano</b> (C<sub>6</sub>H<sub>12</sub>), otro compuesto distinto.")));
+  steps.push(step("Paso 3: los hidrógenos escondidos", TAG.teo, (() => { const it = ringIt(H, { n1: "", n2: "" }); H.v.forEach((p, k) => { const d = [(p[0] - H.cx) / H.r, (p[1] - H.cy) / H.r]; it.push({ t: "l", a: p, b: [p[0] + d[0] * 40, p[1] + d[1] * 40], c: QC.gray, w: 3, g: "mol", n: k === 0 ? "Cada esquina tiene un H que normalmente no se dibuja." : undefined, quick: k > 0 }); it.push({ t: "tx", at: [p[0] + d[0] * 56, p[1] + d[1] * 56], s: "H", fs: 26, fw: 800, c: QC.gray, g: "mol", quick: true }); }); return it; })(),
+    K.Q("Mostramos los 6 hidrógenos.", "Cada carbono forma 4 enlaces; en el benceno tiene 2 con carbonos vecinos, 1 doble enlace y 1 con un hidrógeno. Ese H no se escribe en el dibujo abreviado.", "Entender qué pasa cuando se pega un grupo: <b>el grupo reemplaza a un H</b>.")));
+  steps.push(step("Paso 4: pegar un grupo", TAG.teo, [...ringIt(H, { n1: "", n2: "" }), ...subIt(H, 0, "Cl", { n: "Se quita el H de arriba y en su lugar se pega un Cl con una línea (enlace)." }), nameBox("clorobenceno", SC)],
+    K.Q("Pegamos un cloro en una esquina.", "El Cl ocupa el lugar del H de ese carbono. Se dibuja una línea desde la esquina hacia afuera y al final se escribe el grupo.", "Dibujar cualquier derivado del benceno.") +
+    K.NOTE("Dónde escribir", "El grupo siempre va <b>por fuera</b> del anillo, unido a la esquina con una línea. Nunca se escribe dentro del hexágono.")));
+  steps.push(step("Otra forma: con círculo", TAG.teo, ringIt(H, { circle: true }),
+    K.Q("Dibujamos el benceno con un círculo.", "El círculo representa que los electrones de los dobles enlaces están repartidos en todo el anillo. Es el mismo benceno.", "Reconocerlo si aparece así en el examen.")));
+  return { kicker: "Aprende 1", label: "Dibujar el benceno", scene: SC, legend: LEG, statement: `<b class="lead">Aprende</b>Cómo se dibuja el benceno, paso a paso, aunque nunca lo hayas hecho.`, steps };
+}
+function aprendeGrupos() {
+  const list = [
+    ["CH3", "metil", "tolueno (metilbenceno)"], ["C2H5", "etil", "etilbenceno"], ["Cl", "cloro", "clorobenceno"], ["Br", "bromo", "bromobenceno"],
+    ["NO2", "nitro", "nitrobenceno"], ["NH2", "amino", "anilina"], ["OH", "hidroxi", "fenol"], ["COOH", "carboxi", "ácido benzoico"],
+    ["CHO", "formil", "benzaldehído"], ["vinil", "vinil", "estireno (vinilbenceno)"], ["iPr", "isopropil", "cumeno (isopropilbenceno)"], ["tBu", "terc-butil", "terc-butilbenceno"]
+  ];
+  const special = { CH3: "tolueno", NH2: "anilina", OH: "fenol", COOH: "ácido benzoico", CHO: "benzaldehído", vinil: "estireno", iPr: "cumeno" };
+  const steps = list.map(([key, pre, nm]) => {
+    const G = GR[key], f = ringFigure({ subs: [[key === "vinil" ? 1 : 0, key, `Se pega el grupo ${G.f.replace(/<[^>]+>/g, "")}.`]], name: nm.replace(/ \(.*\)/, "") });
+    return step(`${G.f.replace(/<sub>/g, "").replace(/<\/sub>/g, "")} → ${nm}`, TAG.teo, f.items,
+      K.Q(`Vemos el grupo –${G.f}.`, `Como prefijo se llama <b>${pre}</b>. ${special[key] ? `Un benceno con este grupo tiene nombre propio: <b>${special[key]}</b>.` : `Un benceno con este grupo se llama <b>${nm}</b>.`}`, "Aprender los nombres que más salen en los exámenes.") +
+      K.TB(["Grupo", "Prefijo", "Con un benceno"], list.map(([k, p, n]) => [k === key ? `<b>–${GR[k].f}</b>` : `–${GR[k].f}`, k === key ? `<b>${p}</b>` : p, k === key ? `<b>${n}</b>` : n])));
+  });
+  steps[0].html += K.NOTE("Para memorizar", "Los que tienen nombre propio (tolueno, fenol, anilina, ácido benzoico, benzaldehído, estireno, cumeno) son los que más se preguntan.");
+  return { kicker: "Aprende 2", label: "Grupos y nombres comunes", scene: SC, legend: LEG, statement: `<b class="lead">Aprende</b>Los grupos que se pegan al benceno y cómo se llama el compuesto.`, steps };
+}
+function aprendeOMP() {
+  const steps = [], H = () => hexagon(450, 290, 80);
+  const omp = (title, k2, tag, ex, exk) => {
+    const H0 = H();
+    const it = [...ringIt(H0, { n1: "", n2: "" }), ...numIt(H0, 0, 1, { n: "Se numera el anillo." }), ...subIt(H0, 0, exk[0], { n: "Primer grupo en el carbono 1." }), ...subIt(H0, k2, exk[1], { n: `Segundo grupo en el carbono ${k2 + 1}.` }), nameBox(ex, SC)];
+    return step(title, TAG.teo, it, K.Q(`Posición ${tag}.`, `Si dos grupos están en los carbonos 1 y ${k2 + 1}, la posición se llama <b>${tag}</b> y se escribe con la letra ${tag[0]}-.`, "Usar o-, m- y p- en nombres de dos grupos.") +
+      K.TB(["Posición", "Números", "Cómo se ven"], [["orto (o-)", "1,2", "vecinos"], ["meta (m-)", "1,3", "con un carbono de por medio"], ["para (p-)", "1,4", "enfrentados"]]) + K.ANS(`<p>${ex}</p>`));
+  };
+  steps.push(omp("Orto: 1,2", 1, "orto", "o-diclorobenceno (1,2-diclorobenceno)", ["Cl", "Cl"]));
+  steps.push(omp("Meta: 1,3", 2, "meta", "m-nitrotolueno (3-nitrotolueno)", ["CH3", "NO2"]));
+  steps.push(omp("Para: 1,4", 3, "para", "p-bromofenol (4-bromofenol)", ["OH", "Br"]));
+  { const H0 = H(); steps.push(step("¿Y el 1,5 o el 1,6?", TAG.teo, [...ringIt(H0, { n1: "", n2: "" }), ...numIt(H0, 0, -1, { n: "Si se numera al revés, el vecino de la izquierda también es el 2." }), ...subIt(H0, 0, "CH3", {}), ...subIt(H0, 5, "CH3", { n: "Este CH₃ parece estar en el 6, pero contando al otro lado está en el 2." }), nameBox("1,2-dimetilbenceno (o-xileno)", SC)],
+    K.Q("Vemos por qué nunca se dice 1,6 ni 1,5.", "El anillo se puede numerar en los dos sentidos. Siempre se escoge el sentido que da los <b>números más bajos</b>: 1,6 es lo mismo que 1,2 y 1,5 es lo mismo que 1,3.", "No perder puntos por numerar en el sentido equivocado."))); }
+  return { kicker: "Aprende 3", label: "Orto, meta y para", scene: SC, legend: LEG, statement: `<b class="lead">Aprende</b>Dos grupos en el anillo: posiciones orto, meta y para.`, steps };
+}
+function aprendeReglas() {
+  const steps = [];
+  steps.push(step("Las tres reglas", TAG.met, ringFigure({ subs: [], num: [0, 1], numFirst: true }).items,
+    K.Q("Aprendemos las reglas para tres o más grupos.", "Con tres grupos ya no sirven o-, m-, p-: hay que usar números.", "Nombrar cualquier benceno sustituido.") +
+    `<ol><li><b>Grupo jefe</b>: COOH (ácido benzoico) &gt; CHO (benzaldehído) &gt; OH (fenol) &gt; NH<sub>2</sub> (anilina). Si hay uno, va en el carbono 1 y da la base del nombre. Si no hay, la base es <b>benceno</b>.</li><li><b>Números más bajos</b>: se numera en el sentido que dé el conjunto de números más pequeño (se compara el primer número diferente).</li><li><b>Orden alfabético</b>: los grupos se escriben en orden alfabético (bromo, cloro, etil, metil, nitro…). Los multiplicadores di-, tri- no cuentan. Si hay empate en los números, el que va primero en el alfabeto lleva el número menor.</li></ol>`));
+  const ex = (title, S, why) => {
+    const r = nameRing(S), H = hexagon(450, 290, 80);
+    const items = [...ringIt(H, { n1: "", n2: "" })];
+    S.forEach((g, k) => { if (g) items.push(...subIt(H, k, g, { n: `Grupo –${GR[g].f.replace(/<[^>]+>/g, "")}.` })); });
+    items.push(...numIt(H, r.best.s, r.best.dir, { n: `Se numera desde el ${r.best.pr ? "grupo jefe" : "grupo que da los números más bajos"} y en el sentido correcto.` }), nameBox(r.name, SC));
+    return step(title, TAG.nom, items, K.Q(`Nombramos el compuesto.`, why, "Aplicar las tres reglas.") + K.ANS(`<p>${r.name}</p>`));
+  };
+  steps.push(ex("Ejemplo: tres metilos", ["CH3", "CH3", null, "CH3", null, null], "No hay grupo jefe: base benceno. Las opciones de numeración dan {1,2,4}, {1,3,4} o {1,2,5}… La más baja es <b>1,2,4</b> (en el segundo número, 2 gana a 3)."));
+  steps.push(ex("Ejemplo: bromo, cloro y nitro", ["NO2", "Br", null, null, "Cl", null], "No hay grupo jefe (el nitro no lo es). Los números más bajos son {1,2,4}. Para decidir quién es el 1 se usa el alfabeto: <b>bromo</b> va primero, así que el Br es el carbono 1."));
+  steps.push(ex("Ejemplo: con grupo jefe", ["OH", null, "Cl", null, "NO2", null], "Hay OH: es un <b>fenol</b> y el OH es el carbono 1. Cloro y nitro quedan en 3 y 5 por cualquiera de los dos lados; con el empate, el alfabeto: <b>cloro</b> lleva el 3."));
+  return { kicker: "Aprende 4", label: "Tres o más grupos", scene: SC, legend: LEG, statement: `<b class="lead">Aprende</b>Las reglas para nombrar cuando hay tres o más grupos.`, steps };
+}
+function aprendeFenil() {
+  const steps = [];
+  const c = chain([{ lab: "CH3", n: "Cadena principal: 4 carbonos (butano)." }, { b: 1 }, { lab: "CH" }, { b: 1 }, { lab: "CH2" }, { b: 1 }, { lab: "CH3" }], 450, 150);
+  const rb = ringBelow(c.atoms[1], 70, { n: "En el carbono 2 hay un benceno: se nombra fenil." });
+  steps.push(step("¿Cuándo se dice «fenil»?", TAG.teo, [...c.seq, ...chainNums(c.atoms, [0, 1, 2, 3]), rb.bond, ...ringIt(rb.H), nameBox("2-fenilbutano", SC)],
+    K.Q("Vemos cuándo el benceno es solo un grupo.", "Si el benceno está pegado a una cadena larga (de más de 6 carbonos), con dobles o triples enlaces, o con varios bencenos, la base es la <b>cadena</b> y el benceno se nombra como grupo: <b>fenil</b> (C<sub>6</sub>H<sub>5</sub>–).", "Nombrar compuestos como 3-fenilpentano o fenilacetileno.") +
+    K.TB(["Compuesto", "Base", "Benceno como"], [["3-fenilpentano", "pentano", "fenil en el C3"], ["fenilacetileno", "acetileno (etino)", "fenil"], ["1,4-difenil-1,3-butadieno", "butadieno", "dos fenil"], ["2-fenilbutano", "butano", "fenil en el C2"]]) +
+    K.NOTE("Fenil y bencil", "Fenil = C<sub>6</sub>H<sub>5</sub>– (el anillo). Bencil = C<sub>6</sub>H<sub>5</sub>–CH<sub>2</sub>– (anillo + un CH<sub>2</sub>). No los confundas.")));
+  return { kicker: "Aprende 5", label: "El fenilo", scene: SC, legend: LEG, statement: `<b class="lead">Aprende</b>Cuando el benceno es un grupo y no la base del nombre.`, steps };
+}
+function aprendeRx() {
+  const steps = [];
+  const R = (key, extra) => { const r = RX[key]; return step(r.type, TAG.rx, rxFigure(r), K.Q(`Reacción: benceno + ${h(r.reag)}.`, extra, "Tener las reacciones típicas a la mano.") + K.ANS(`<p>${r.names[0]} + ${r.names[1]} → <b>${r.prodName}</b>${r.by ? " + " + r.names[3] : ""}</p><p>Catalizador: ${r.catName}.</p>`)); };
+  steps.push(R("clor", "Un Cl entra al anillo y el otro sale con el H como HCl. Sin catalizador no ocurre."));
+  steps.push(R("brom", "Igual que la cloración, pero con bromo y FeBr<sub>3</sub>."));
+  steps.push(R("nitr", "El ácido sulfúrico ayuda a formar el ion NO<sub>2</sub><sup>+</sup>, que ataca al anillo. Sale agua."));
+  steps.push(R("sulf", "Entra el grupo –SO<sub>3</sub>H (ácido sulfónico). Se usa para hacer detergentes."));
+  steps.push(R("metil", "Un cloruro de alquilo (R–Cl) con AlCl<sub>3</sub> pega el grupo R al anillo. Con CH<sub>3</sub>Cl se forma tolueno."));
+  steps.push(R("iprop", "Con 2-cloropropano se pega un isopropilo: cumeno. Es la reacción 4 del examen."));
+  steps.push(R("acil", "Un cloruro de ácido (R–CO–Cl) con AlCl<sub>3</sub> pega un grupo R–CO– (acilo). Con cloruro de acetilo se forma acetofenona."));
+  steps.push(R("luz", "Con luz UV y sin catalizador el cloro se suma a los dobles enlaces (adición): no es sustitución."));
+  steps.push(step("Resumen", TAG.teo, rxFigure(RX.nitr, { quick: true }),
+    K.Q("Repasamos todas juntas.", "Todas, menos la de la luz, son <b>sustituciones electrofílicas aromáticas</b>: el anillo se conserva y cambia un H por otro grupo.", "Estudiar para el examen en una sola tabla.") +
+    K.TB(["Reacción", "Reactivo", "Catalizador", "Producto", "Subproducto"], [
+      ["Cloración", "Cl<sub>2</sub>", "FeCl<sub>3</sub>", "clorobenceno", "HCl"], ["Bromación", "Br<sub>2</sub>", "FeBr<sub>3</sub>", "bromobenceno", "HBr"],
+      ["Nitración", "HNO<sub>3</sub>", "H<sub>2</sub>SO<sub>4</sub>", "nitrobenceno", "H<sub>2</sub>O"], ["Sulfonación", "SO<sub>3</sub>", "H<sub>2</sub>SO<sub>4</sub>", "ácido bencenosulfónico", "—"],
+      ["Alquilación F-C", "R–Cl", "AlCl<sub>3</sub>", "alquilbenceno", "HCl"], ["Acilación F-C", "R–COCl", "AlCl<sub>3</sub>", "cetona (acetofenona…)", "HCl"], ["Adición con luz", "3 Cl<sub>2</sub>", "luz UV", "hexaclorociclohexano", "—"]])));
+  return { kicker: "Aprende 6", label: "Reacciones del benceno", scene: SCR, legend: LEG, statement: `<b class="lead">Aprende</b>Las reacciones del benceno que entran en el examen.`, steps };
+}
+
+const LEG = `<span style="color:${QC.ring}"><i style="background:${QC.ring}"></i>Anillo y enlaces</span><span style="color:${QC.dbl}"><i style="background:${QC.dbl}"></i>Dobles enlaces</span><span style="color:${QC.sub}"><i style="background:${QC.sub}"></i>Grupos</span><span style="color:${QC.num}"><i style="background:${QC.num}"></i>Numeración</span>`;
+
+function buildDocs() {
+  return {
+    examen: { title: "Examen resuelto", credits: "Solución explicada del examen de recuperación de química orgánica: compuestos aromáticos. Cada estructura se dibuja trazo por trazo.", tabs: [examNombrar(), examBenceno(), examDibujar1(), examDibujar2(), examReacciones()] },
+    aprende: { title: "Aprende desde cero", credits: "Lo básico para entender el tema aunque nunca lo hayas visto: dibujo, grupos, posiciones, reglas de nombre y reacciones.", tabs: [aprendeDibujar(), aprendeGrupos(), aprendeOMP(), aprendeReglas(), aprendeFenil(), aprendeRx()] }
+  };
+}
+
+/* ================================================================
+   PRÁCTICA: preguntas nuevas al azar
+   ================================================================ */
+const RND = { int: (a, b) => a + Math.floor(Math.random() * (b - a + 1)), pick: (a) => a[Math.floor(Math.random() * a.length)], shuf: (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; } };
+const NOPR = ["CH3", "Cl", "Br", "NO2", "C2H5", "CH3", "Cl", "NO2"];
+function randomS() {
+  const n = RND.pick([1, 2, 2, 2, 3, 3]);
+  const groups = [];
+  if (Math.random() < 0.5) groups.push(RND.pick(PRINC));
+  while (groups.length < n) groups.push(RND.pick(NOPR));
+  const pos = RND.shuf([0, 1, 2, 3, 4, 5]).slice(0, n);
+  const S = [null, null, null, null, null, null]; pos.forEach((p, i) => (S[p] = groups[i]));
+  return S;
+}
+function isomers(S, want, avoidNames) {
+  const groups = S.filter(Boolean), out = [], seen = new Set(avoidNames);
+  for (let t = 0; t < 200 && out.length < want; t++) {
+    const pos = RND.shuf([0, 1, 2, 3, 4, 5]).slice(0, groups.length), T = [null, null, null, null, null, null];
+    pos.forEach((p, i) => (T[p] = groups[i]));
+    const nm = nameRing(T).name; if (!seen.has(nm)) { seen.add(nm); out.push(T); }
+  }
+  return out;
+}
+function drawS(S, cx, cy, r, o = {}) {
+  const H = hexagon(cx, cy, r), it = [...ringIt(H, { n1: "", n2: "", quick: true })];
+  S.forEach((g, k) => { if (g) it.push(...subIt(H, k, g, { fs: o.fs || 24, L: o.L || 38, quick: true })); });
+  if (o.num) it.push(...numIt(H, o.num.s, o.num.dir, { fs: 16 }));
+  return it;
+}
+function explainName(S) {
+  const r = nameRing(S), b = r.best;
+  const pre = b.pre.slice().sort((a, c) => a.p.localeCompare(c.p, "es"));
+  const parts = [];
+  parts.push(b.pr ? `Hay un grupo jefe (–${GR[b.pr].f}): la base es <b>${BASEW[b.pr]}</b> y ese grupo es el carbono 1.` : "No hay grupo jefe (COOH, CHO, OH o NH<sub>2</sub>): la base es <b>benceno</b>.");
+  if (b.pre.length > 1 || b.pr) parts.push(`Se numera en el sentido que da los números más bajos: ${b.pre.map((x) => `${x.p} en ${x.loc}`).join(", ")}.`);
+  if (b.pre.length > 1) parts.push(`Orden alfabético: ${[...new Set(pre.map((x) => x.p))].join(", ")}.`);
+  if (r.alias) parts.push(`Con dos grupos también se puede decir <b>${r.alias}</b>.`);
+  return { r, html: `<ul>${parts.map((p) => `<li>${p}</li>`).join("")}</ul>` };
+}
+const PRACT = {
+  nombre() {
+    let S, r; do { S = randomS(); r = nameRing(S); } while (S.filter(Boolean).length === 0);
+    const opts = new Set([r.name]);
+    // nombre mal numerado (mismo compuesto, otro sentido)
+    const alt = r.all.find((c) => cmpArr(c.set, r.best.set) !== 0); if (alt && Math.random() < 0.6) opts.add(nameFrom(alt) + "");
+    isomers(S, 5, [r.name]).forEach((T) => { if (opts.size < 4) opts.add(nameRing(T).name); });
+    if (opts.size < 4) { const fill = ["clorobenceno", "tolueno", "fenol", "nitrobenceno", "anilina", "1,3-diclorobenceno"]; for (const f of fill) if (opts.size < 4) opts.add(f); }
+    const ex = explainName(S);
+    return { type: "nombre", prompt: "¿Cómo se llama este compuesto?", fig: drawS(S, 450, 300, 82), figAfter: drawS(S, 450, 300, 82, { num: { s: r.best.s, dir: r.best.dir } }).concat([nameBox(r.name, SC)]), scene: SC,
+      options: RND.shuf([...opts]), answer: r.name, explain: ex.html };
+  },
+  estructura() {
+    let S; do { S = randomS(); } while (S.filter(Boolean).length < 2);
+    const r = nameRing(S), others = isomers(S, 3, [r.name]);
+    while (others.length < 3) { const T = randomS(); if (!others.some((o) => nameRing(o).name === nameRing(T).name) && nameRing(T).name !== r.name) others.push(T); }
+    const all = RND.shuf([S, ...others]), L = ["A", "B", "C", "D"], cs = [[225, 160], [675, 160], [225, 470], [675, 470]];
+    const fig = all.flatMap((T, i) => [...drawS(T, cs[i][0], cs[i][1], 58, { fs: 20, L: 30 }), { t: "lbl", at: [cs[i][0] - 175, cs[i][1] - 110], s: L[i], fs: 24, fw: 800, c: QC.name, bc: QC.name, g: "name", avoid: false }]);
+    const ans = L[all.indexOf(S)];
+    const figAfter = all.flatMap((T, i) => { const rr = nameRing(T); return [...drawS(T, cs[i][0], cs[i][1], 58, { fs: 20, L: 30, num: T === S ? { s: rr.best.s, dir: rr.best.dir } : null }), { t: "lbl", at: [cs[i][0] - 175, cs[i][1] - 110], s: L[i], fs: 24, fw: 800, c: T === S ? QC.ok : QC.gray, bc: T === S ? QC.ok : QC.gray, g: "name", avoid: false }]; });
+    return { type: "estructura", prompt: `¿Cuál es la estructura de <b>${r.name}</b>?`, fig, figAfter, scene: { w: 900, h: 640 }, options: L.map((x) => "Estructura " + x), answer: "Estructura " + ans,
+      explain: explainName(S).html + `<p>Las otras opciones tienen los mismos grupos en otras posiciones: ${all.filter((T) => T !== S).map((T) => nameRing(T).name).join("; ")}.</p>` };
+  },
+  reaccion() {
+    const key = RND.pick(["brom", "clor", "luz", "nitr", "sulf", "metil", "etil", "iprop", "acil"]), R = RX[key];
+    const kind = RND.pick(key === "luz" ? ["prod", "cat", "tipo"] : ["prod", "cat", "reag", "tipo"]);
+    const keys = Object.keys(RX).filter((k) => k !== key && !(kind === "reag" && k === "luz"));
+    const pickO = (f) => { const s = new Set([f(R)]); for (const k of RND.shuf(keys)) { if (s.size >= 4) break; s.add(f(RX[k])); } return RND.shuf([...s]); };
+    const exp = `<p>${R.names[0]} + ${R.names[1]} —(${R.catName})→ <b>${R.prodName}</b>${R.by ? " + " + R.names[3] : ""}. ${R.type}.</p>`;
+    if (kind === "prod") return { type: "reaccion", prompt: "¿Cuál es el producto principal de esta reacción?", fig: rxFigure(R, { quick: true, hide: "prod" }), figAfter: rxFigure(R, { quick: true }), scene: SCR, options: pickO((x) => x.prodName), answer: R.prodName, explain: exp };
+    if (kind === "cat") return { type: "reaccion", prompt: "¿Qué va encima de la flecha (catalizador o condición)?", fig: rxFigure(R, { quick: true, hide: "cat" }), figAfter: rxFigure(R, { quick: true }), scene: SCR, options: pickO((x) => x.cat), answer: R.cat, explain: exp, fmt: h };
+    if (kind === "reag") return { type: "reaccion", prompt: `Se quiere obtener <b>${R.prodName}</b> a partir de benceno. ¿Qué reactivo se usa?`, fig: rxFigure(R, { quick: true, hide: "reag" }), figAfter: rxFigure(R, { quick: true }), scene: SCR, options: pickO((x) => x.reag), answer: R.reag, explain: exp, fmt: h };
+    const types = [...new Set(Object.values(RX).map((x) => x.type))];
+    const s = new Set([R.type]); for (const t of RND.shuf(types)) if (s.size < 4) s.add(t);
+    return { type: "reaccion", prompt: "¿Qué tipo de reacción es?", fig: rxFigure(R, { quick: true }), figAfter: rxFigure(R, { quick: true }), scene: SCR, options: RND.shuf([...s]), answer: R.type, explain: exp };
+  }
+};
+const PRACTICA = [
+  { kicker: "Practica", label: "¿Cómo se llama?", gen: () => PRACT.nombre() },
+  { kicker: "Practica", label: "¿Cuál es la estructura?", gen: () => PRACT.estructura() },
+  { kicker: "Practica", label: "Completa la reacción", gen: () => PRACT.reaccion() },
+  { kicker: "10 preguntas", label: "Mini examen", gen: () => RND.pick([PRACT.nombre, PRACT.nombre, PRACT.estructura, PRACT.reaccion])(), exam: 10 }
+];
+
+</script>
+<script>
+/* Motor de pasos: cada paso dibuja su molécula trazo por trazo, con un lápiz que sigue el trazo. */
+(function () {
+  "use strict";
+  const NS = "http://www.w3.org/2000/svg";
+  const DOCS = buildDocs();
+  const $ = (id) => document.getElementById(id);
+  const svg = $("fig"), layers = $("layers"), labels = $("labels"), figbg = $("figbg"), pen = $("pen");
+  let cur = { doc: "examen", tab: 0, step: 0 }, speed = 1, anim = null, token = 0;
+
+  function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  const svgLabel = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/([A-Za-z\)])(\d+)/g, "$1<tspan baseline-shift='sub' font-size='70%'>$2</tspan>");
+
+  function draw(o, g) {
+    const c = o.c || "#2b2140";
+    let e = null, kind = "fade";
+    switch (o.t) {
+      case "l": e = el("line", { x1: o.a[0], y1: o.a[1], x2: o.b[0], y2: o.b[1], stroke: c, "stroke-width": o.w || 3, "stroke-linecap": "round" }, g); kind = "stroke"; break;
+      case "pa": e = el("path", { d: o.d, fill: "none", stroke: c, "stroke-width": o.w || 3, "stroke-linecap": "round", "stroke-linejoin": "round" }, g); kind = "stroke"; break;
+      case "pf": e = el("path", { d: o.d, fill: c, stroke: c, "stroke-width": 1, "stroke-linejoin": "round" }, g); break;
+      case "ring": e = el("circle", { cx: o.at[0], cy: o.at[1], r: o.r || 16, fill: "none", stroke: c, "stroke-width": o.w || 3, transform: `rotate(-90 ${o.at[0]} ${o.at[1]})` }, g); kind = "stroke"; break;
+      case "tx": e = el("text", { x: o.at[0], y: o.at[1], "font-size": o.fs || 22, fill: c, "text-anchor": o.anchor || "middle", "dominant-baseline": "central", "font-weight": o.fw || 600, class: "halo" }, g); e.innerHTML = svgLabel(o.s); break;
+      case "lbl": {
+        const gg = el("g", {}, g), fs = o.fs || 20;
+        const r = el("rect", { rx: 9, fill: "#fff", "fill-opacity": 0.97, stroke: o.bc || c, "stroke-width": 2 }, gg);
+        const t = el("text", { x: o.at[0], y: o.at[1], "font-size": fs, fill: c, "text-anchor": "middle", "dominant-baseline": "central", "font-weight": o.fw || 700 }, gg);
+        t.innerHTML = svgLabel(o.s);
+        let w = 0; try { w = t.getBBox().width + fs * 1.1; } catch (x) {}
+        if (!w || w < 10) w = String(o.s).length * fs * 0.56 + 20;
+        const hh = fs * 1.6; r.setAttribute("x", o.at[0] - w / 2); r.setAttribute("y", o.at[1] - hh / 2); r.setAttribute("width", w); r.setAttribute("height", hh);
+        return { e: gg, kind: "fade" };
+      }
+      default: return null;
+    }
+    return { e, kind };
+  }
+  function itemsUpTo(tab, k) {
+    let items = [];
+    for (let i = 0; i <= k; i++) { const s = tab.steps[i]; if (s.clear) items = []; for (const it of (s.draw || [])) items.push(Object.assign({}, it, { _step: i })); }
+    return items;
+  }
+  function paintStatic(items, gL, gT) { gL.innerHTML = ""; gT.innerHTML = ""; for (const it of items) { const g = el("g", {}, it.t === "lbl" ? gT : gL); draw(it, g); } }
+  const lengthOf = (e) => { try { return e.getTotalLength(); } catch (x) { return 200; } };
+  function renderFigure(tab, k) {
+    token++; const my = token; if (anim) cancelAnimationFrame(anim);
+    layers.innerHTML = ""; labels.innerHTML = ""; pen.style.display = "none";
+    const sc = tab.scene, items = itemsUpTo(tab, k);
+    const reduce = speed === 0 || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const queue = [];
+    for (const it of items) { const g = el("g", {}, it.t === "lbl" ? labels : layers); const r = draw(it, g); if (!r) continue; if (it._step === k && !reduce) queue.push({ it, r, g }); }
+    const noted = (queue.length ? queue : items.filter((it) => it._step === k).map((it) => ({ it }))).filter((q) => q.it.n);
+    const tz = $("trazos");
+    if (noted.length) { tz.innerHTML = `<h3>Cómo se dibuja este paso</h3><ol>${noted.map((q) => `<li><span>${q.it.n}</span></li>`).join("")}</ol>`; noted.forEach((q, i) => (q.li = tz.querySelectorAll("li")[i])); } else tz.innerHTML = "";
+    const nd = $("nowdraw");
+    const doneMsg = () => { nd.className = "nowdraw done"; nd.innerHTML = `<span class="k">Listo</span>Dibujo completo. Con «Repetir trazos» se vuelve a dibujar.`; tz.querySelectorAll("li").forEach((x) => { x.classList.remove("now"); x.classList.add("ok"); }); };
+    if (!queue.length) { doneMsg(); return; }
+    for (const q of queue) {
+      if (q.r.kind === "stroke") { const L = lengthOf(q.r.e) + 2; q.L = L; q.r.e.style.strokeDasharray = L + " " + L; q.r.e.style.strokeDashoffset = L; } else q.g.style.opacity = 0;
+      const base = q.it.quick ? (q.r.kind === "stroke" ? 260 : 180) : q.r.kind === "stroke" ? Math.max(450, Math.min(2200, q.L * 2.4)) : 420;
+      q.dur = base / speed; q.gap = (q.it.n ? 260 : 40) / speed;
+    }
+    let i = 0, t0 = null, waitUntil = 0;
+    const total = queue.filter((q) => q.it.n).length; let shown = 0;
+    const frame = (now) => {
+      if (my !== token) return;
+      if (now < waitUntil) { anim = requestAnimationFrame(frame); return; }
+      if (i >= queue.length) { pen.style.display = "none"; doneMsg(); return; }
+      const q = queue[i];
+      if (t0 === null) { t0 = now; if (q.it.n) { shown++; nd.className = "nowdraw"; nd.innerHTML = `<span class="k">Trazo ${shown} de ${total}</span>${q.it.n}`; if (q.li) { tz.querySelectorAll("li.now").forEach((x) => { x.classList.remove("now"); x.classList.add("ok"); }); q.li.classList.add("now"); } } }
+      const p = Math.min(1, (now - t0) / q.dur);
+      if (q.r.kind === "stroke") { q.r.e.style.strokeDashoffset = q.L * (1 - p); try { let x, y; if (q.it.t === "ring") { const a = -Math.PI / 2 + 2 * Math.PI * p; x = q.it.at[0] + q.it.r * Math.cos(a); y = q.it.at[1] + q.it.r * Math.sin(a); } else { const pt = q.r.e.getPointAtLength(q.L * p); x = pt.x; y = pt.y; } pen.style.display = ""; pen.setAttribute("transform", `translate(${x},${y}) scale(${sc.w / 900})`); } catch (x) {} }
+      else q.g.style.opacity = p;
+      if (p >= 1) { if (q.r.kind === "stroke") { q.r.e.style.strokeDasharray = ""; q.r.e.style.strokeDashoffset = ""; } else { q.g.style.opacity = ""; pen.style.display = "none"; } i++; t0 = null; waitUntil = now + q.gap; }
+      anim = requestAnimationFrame(frame);
+    };
+    anim = requestAnimationFrame(frame);
+  }
+
+  /* ---------- guía paso a paso ---------- */
+  const docObj = () => DOCS[cur.doc], tabObj = () => docObj().tabs[cur.tab];
+  function setScene(s, bg, sc) { s.setAttribute("viewBox", `0 0 ${sc.w} ${sc.h}`); bg.setAttribute("width", sc.w); bg.setAttribute("height", sc.h); s.style.aspectRatio = sc.w + " / " + sc.h; }
+  function render() {
+    const tab = tabObj(), s = tab.steps[cur.step];
+    renderFigure(tab, cur.step);
+    $("stepcount").textContent = `Paso ${cur.step + 1} de ${tab.steps.length}`;
+    $("stepkind").innerHTML = s.kind || "";
+    $("steptitle").innerHTML = s.title;
+    $("stepbody").innerHTML = s.html || "";
+    $("prev").disabled = cur.step === 0 && cur.tab === 0;
+    const last = cur.step === tab.steps.length - 1 && cur.tab === docObj().tabs.length - 1;
+    $("next").disabled = last;
+    $("next").textContent = cur.step === tab.steps.length - 1 && !last ? "Siguiente sección" : "Siguiente";
+    $("bar").style.width = ((cur.step + 1) / tab.steps.length * 100) + "%";
+    let done = 0, all = 0; docObj().tabs.forEach((tb, i) => { all += tb.steps.length; if (i < cur.tab) done += tb.steps.length; }); done += cur.step + 1;
+    $("readbar").style.width = (done / all * 100) + "%";
+    document.querySelectorAll("#steplist button").forEach((b, i) => (i === cur.step ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current")));
+    try { localStorage.setItem("aromaticos-pasos", JSON.stringify(cur)); } catch (e) {}
+  }
+  function loadTab(t, step) {
+    cur.tab = t; cur.step = step || 0;
+    const tab = tabObj();
+    setScene(svg, figbg, tab.scene);
+    $("legend").innerHTML = tab.legend || "";
+    $("statement").innerHTML = tab.statement || "";
+    document.querySelectorAll("#tabs button").forEach((b, i) => b.setAttribute("aria-selected", i === t));
+    const ol = $("steplist"); ol.innerHTML = "";
+    tab.steps.forEach((s, i) => { const li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.innerHTML = s.title; b.onclick = () => { cur.step = i; render(); }; li.appendChild(b); ol.appendChild(li); });
+    render();
+  }
+  function loadDoc(d, t, step) {
+    cur.doc = d;
+    ["examen", "aprende", "practica"].forEach((x) => $("doc-" + x).setAttribute("aria-selected", d === x));
+    const prac = d === "practica"; $("stage").hidden = prac; $("practice").hidden = !prac;
+    const nav = $("tabs"); nav.innerHTML = "";
+    const list = prac ? PRACTICA : DOCS[d].tabs;
+    list.forEach((tb, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.innerHTML = `<small>${tb.kicker}</small>${tb.label}`; b.onclick = () => (prac ? loadPractice(i) : loadTab(i)); nav.appendChild(b); });
+    if (prac) { $("footer").querySelector("span").innerHTML = "Preguntas nuevas cada vez, del mismo tipo que las del examen. Después de responder se muestra la explicación."; $("readbar").style.width = "0"; loadPractice(Math.min(t || 0, PRACTICA.length - 1)); return; }
+    $("footer").querySelector("span").innerHTML = DOCS[d].credits;
+    loadTab(t || 0, step || 0);
+  }
+
+  /* ---------- práctica ---------- */
+  let P = null;
+  function loadPractice(i) {
+    cur.tab = i;
+    document.querySelectorAll("#tabs button").forEach((b, j) => b.setAttribute("aria-selected", j === i));
+    const conf = PRACTICA[i];
+    P = { conf, n: 0, ok: 0, total: conf.exam || 0, q: null, answered: false };
+    $("statement").innerHTML = conf.exam ? `<b class="lead">Mini examen</b>10 preguntas mezcladas (nombrar, escoger estructura y reacciones). Al final ves tu nota sobre 5,0.` : `<b class="lead">Práctica</b>${conf.label} Responde, mira la explicación y pasa a la siguiente. Cada pregunta es nueva.`;
+    nextQ();
+    try { localStorage.setItem("aromaticos-pasos", JSON.stringify({ doc: "practica", tab: i, step: 0 })); } catch (e) {}
+  }
+  function nextQ() {
+    if (P.total && P.n >= P.total) return showGrade();
+    const q = P.conf.gen(); P.q = q; P.answered = false;
+    setScene($("pfig"), $("pbg"), q.scene); paintStatic(q.fig, $("player"), $("plabels"));
+    $("pcount").textContent = P.total ? `Pregunta ${P.n + 1} de ${P.total}` : `Aciertos: ${P.ok} de ${P.n}`;
+    $("pprompt").innerHTML = q.prompt;
+    const box = $("popts"); box.innerHTML = "";
+    q.options.forEach((o, j) => { const b = document.createElement("button"); b.type = "button"; b.className = "choice"; b.innerHTML = `<span class="lt">${"ABCD"[j]}</span><span class="tx">${q.fmt ? q.fmt(o) : o}</span>`; b.onclick = () => answer(b, o); box.appendChild(b); });
+    $("pfb").className = "pfb"; $("pfb").innerHTML = ""; $("pexp").hidden = true; $("pnext").disabled = true;
+    $("pnext").textContent = P.total && P.n === P.total - 1 ? "Ver mi nota" : "Siguiente pregunta";
+  }
+  function answer(btn, o) {
+    if (P.answered) return; P.answered = true; P.n++;
+    const ok = o === P.q.answer; if (ok) P.ok++;
+    document.querySelectorAll("#popts .choice").forEach((b) => { const v = b.querySelector(".tx").textContent; if (v === (P.q.fmt ? P.q.fmt(P.q.answer) : P.q.answer).replace(/<[^>]+>/g, "")) b.classList.add("ok"); });
+    if (!ok) btn.classList.add("bad");
+    $("pfb").className = "pfb " + (ok ? "ok" : "bad");
+    $("pfb").innerHTML = ok ? "✓ ¡Correcto!" : `✗ La respuesta es: <b>${P.q.fmt ? P.q.fmt(P.q.answer) : P.q.answer}</b>`;
+    $("pexp").hidden = false; $("pexp").innerHTML = "<b class='h'>Explicación</b>" + P.q.explain;
+    paintStatic(P.q.figAfter, $("player"), $("plabels"));
+    $("pcount").textContent = P.total ? `Pregunta ${P.n} de ${P.total} · aciertos ${P.ok}` : `Aciertos: ${P.ok} de ${P.n}`;
+    $("pnext").disabled = false;
+  }
+  function showGrade() {
+    const nota = 5 * P.ok / P.total;
+    $("player").innerHTML = ""; $("plabels").innerHTML = "";
+    $("pcount").textContent = "Resultado";
+    $("pprompt").innerHTML = `<div class="nota"><span class="big">${nota.toFixed(1).replace(".", ",")}</span><span>Acertaste <b>${P.ok} de ${P.total}</b>. ${nota >= 4.5 ? "¡Excelente, estás lista!" : nota >= 3 ? "Vas bien. Repasa las explicaciones de las que fallaste y haz otro intento." : "Repasa «Aprende desde cero» y el examen resuelto, y vuelve a intentarlo."}</span></div>`;
+    $("popts").innerHTML = ""; $("pfb").innerHTML = ""; $("pfb").className = "pfb"; $("pexp").hidden = true;
+    $("pnext").disabled = false; $("pnext").textContent = "Hacer otro mini examen";
+    P.n = 0; P.ok = 0; P.restart = true;
+  }
+  $("pnext").addEventListener("click", () => { if (P.restart) { P.restart = false; } nextQ(); });
+
+  /* ---------- controles ---------- */
+  const guided = () => cur.doc !== "practica";
+  $("prev").addEventListener("click", () => { if (cur.step > 0) { cur.step--; render(); } else if (cur.tab > 0) loadTab(cur.tab - 1, docObj().tabs[cur.tab - 1].steps.length - 1); });
+  $("next").addEventListener("click", () => { const tab = tabObj(); if (cur.step < tab.steps.length - 1) { cur.step++; render(); } else if (cur.tab < docObj().tabs.length - 1) { loadTab(cur.tab + 1, 0); window.scrollTo({ top: $("tabs").offsetTop - 8, behavior: "smooth" }); } });
+  $("replay").addEventListener("click", () => guided() && render());
+  $("speed").addEventListener("change", (e) => { speed = +e.target.value; if (guided()) render(); });
+  ["examen", "aprende", "practica"].forEach((d) => $("doc-" + d).addEventListener("click", () => loadDoc(d)));
+  document.addEventListener("keydown", (e) => { if (e.target.closest && e.target.closest("input,select,textarea")) return; if (!guided()) return; if (e.key === "ArrowRight") $("next").click(); else if (e.key === "ArrowLeft") $("prev").click(); });
+  let saved = null; try { saved = JSON.parse(localStorage.getItem("aromaticos-pasos")); } catch (e) {}
+  if (saved && saved.doc === "practica") loadDoc("practica", saved.tab);
+  else if (saved && DOCS[saved.doc] && DOCS[saved.doc].tabs[saved.tab] && saved.step < DOCS[saved.doc].tabs[saved.tab].steps.length) loadDoc(saved.doc, saved.tab, saved.step);
+  else loadDoc("examen", 0, 0);
+})();
+
+</script>
+</body>
+</html>
