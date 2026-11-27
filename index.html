@@ -194,6 +194,36 @@ body.figmode figure.plate{border-radius:0;box-shadow:none;position:static}
 .qexp ul{margin:.2em 0;padding-left:1.2em}
 .choice .tx{flex:1}
 sub{font-size:.72em}
+/* Hoja de respuestas completa */
+#hoja{padding-top:14px}
+.hoja-head{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;background:#fff;border-radius:26px;padding:20px 26px;box-shadow:var(--sh);margin-bottom:18px}
+.hoja-head .kicker{font:600 12px var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.hoja-head h2{font:700 30px/1.1 var(--disp);letter-spacing:-.02em;margin:4px 0 6px}
+.hoja-head p{margin:0;max-width:720px;color:var(--ink-2);font-size:15.5px}
+.hsec{background:#fff;border-radius:26px;padding:18px 24px 20px;box-shadow:var(--sh);margin-bottom:18px}
+.hsec>h3{font:700 19px var(--disp);margin:0 0 4px;color:var(--violet)}
+.hsec>h3 small{font:600 12px var(--disp);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-left:8px}
+.hsec .enun{font-size:14.5px;color:var(--ink-2);margin:0 0 12px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.hcard{border:1.5px solid var(--line);border-radius:18px;padding:8px 10px 10px;break-inside:avoid;background:#fff}
+.hcard .hl{display:flex;gap:8px;align-items:baseline;margin-bottom:2px}
+.hcard .hl b{font:800 17px var(--disp);color:var(--violet)}
+.hcard .hl span{font:600 13.5px/1.25 var(--body);color:var(--ink)}
+.hcard svg{display:block;width:100%;height:150px;margin-top:2px}
+.hcard .hn{font:700 14px/1.3 var(--disp);color:var(--teal);margin-top:2px}
+.hrx{border:1.5px solid var(--line);border-radius:18px;padding:10px 14px 12px;margin-bottom:12px;break-inside:avoid}
+.hrx>b{font:800 15px var(--disp);color:var(--violet)}
+.hrx svg{display:block;width:100%;max-width:760px;height:auto;margin:4px 0}
+.hrx .eq{font-size:16.5px;background:var(--teal-l);border-radius:12px;padding:7px 12px;margin:4px 0 8px}
+.hrx table{width:100%;border-collapse:collapse;font-size:14px}
+.hrx td{border-bottom:1px solid var(--line);padding:4px 8px}
+.hrx td:first-child{font-weight:700;width:34%}
+.hresp{font-size:15.5px;background:var(--teal-l);border-left:5px solid var(--teal);border-radius:8px 18px 18px 8px;padding:10px 16px}
+@media print{
+  body{padding:0}.readbar,header.top,nav,.hoja-head button,footer,details{display:none!important}
+  .hsec,.hoja-head{box-shadow:none;border:1px solid #ccc;border-radius:10px;break-inside:avoid-page}
+  .hgrid{grid-template-columns:repeat(4,1fr)}.hcard svg{height:120px}
+}
 </style>
 </head>
 <body>
@@ -207,11 +237,23 @@ sub{font-size:.72em}
   </div>
 </header>
 <nav class="docs" role="tablist" aria-label="Documento">
-  <button role="tab" id="doc-examen" aria-selected="true">Examen resuelto</button>
+  <button role="tab" id="doc-hoja" aria-selected="true">Examen completo</button>
+  <button role="tab" id="doc-examen" aria-selected="false">Paso a paso</button>
   <button role="tab" id="doc-aprende" aria-selected="false">Aprende desde cero</button>
   <button role="tab" id="doc-practica" aria-selected="false">Práctica</button>
 </nav>
 <nav class="tabs" role="tablist" aria-label="Secciones" id="tabs"></nav>
+<section id="hoja" hidden>
+  <div class="hoja-head">
+    <div>
+      <span class="kicker">Evaluación de recuperación · Química orgánica · Compuestos aromáticos</span>
+      <h2>Examen completo resuelto</h2>
+      <p>Las 4 partes de la hoja, contestadas de principio a fin: 5 compuestos para nombrar, la estructura del benceno, 22 fórmulas estructurales y 4 reacciones. Para ver cómo se llega a cada respuesta, abre «Paso a paso».</p>
+    </div>
+    <button class="navbtn next" id="hprint" type="button">Imprimir / guardar PDF</button>
+  </div>
+  <div id="hojabody"></div>
+</section>
 <div class="statement" id="statement"></div>
 <div class="stage" id="stage">
   <figure class="plate" id="plate">
@@ -949,6 +991,62 @@ const PRACTICA = [
     anim = requestAnimationFrame(frame);
   }
 
+  /* ---------- hoja de respuestas completa ---------- */
+  const SUBH = (s) => String(s).replace(/([A-Za-z\)])(\d+)/g, "$1<sub>$2</sub>");
+  function thumb(items, sc, keepNames) {
+    const s = el("svg", { viewBox: `0 0 ${sc.w} ${sc.h}`, role: "img" });
+    const g = el("g", {}, s);
+    items.filter((it) => keepNames || (it.g !== "name" && it.g !== "num")).forEach((it) => draw(it, el("g", {}, g)));
+    return { s, g };
+  }
+  function fit(t, pad) { try { const b = t.g.getBBox(); t.s.setAttribute("viewBox", `${b.x - pad} ${b.y - pad} ${b.width + 2 * pad} ${b.height + 2 * pad}`); } catch (e) {} }
+  const HRX = [
+    { k: "brom", n: "1", eq: "C₆H₆ + Br₂ —(FeBr₃)→ C₆H₅Br + HBr", tipo: "Sustitución electrofílica aromática (halogenación: bromación)",
+      sub: [["Benceno", "C₆H₆", "reactivo"], ["Bromo", "Br₂", "reactivo"], ["Bromuro de hierro (III)", "FeBr₃", "catalizador (sobre la flecha)"], ["Bromobenceno", "C₆H₅Br", "producto"], ["Bromuro de hidrógeno", "HBr", "subproducto"]] },
+    { k: "luz", n: "2", eq: "C₆H₆ + 3 Cl₂ —(luz UV)→ C₆H₆Cl₆", tipo: "Adición (radicalaria, con luz): el cloro se suma a los tres dobles enlaces",
+      sub: [["Benceno", "C₆H₆", "reactivo"], ["Cloro", "Cl₂ (3 moléculas)", "reactivo"], ["Luz ultravioleta", "—", "condición (sin catalizador)"], ["1,2,3,4,5,6-Hexaclorociclohexano", "C₆H₆Cl₆", "producto (insecticida lindano)"]],
+      nota: "Si el profesor la esperaba como sustitución, sería con catalizador FeCl₃: benceno + Cl₂ → clorobenceno + HCl." },
+    { k: "nitr", n: "3", eq: "C₆H₆ + HNO₃ —(H₂SO₄)→ C₆H₅NO₂ + H₂O", tipo: "Sustitución electrofílica aromática (nitración)",
+      sub: [["Benceno", "C₆H₆", "reactivo"], ["Ácido nítrico", "HNO₃", "reactivo"], ["Ácido sulfúrico", "H₂SO₄", "catalizador (sobre la flecha)"], ["Nitrobenceno", "C₆H₅NO₂", "producto"], ["Agua", "H₂O", "subproducto"]] },
+    { k: "iprop", n: "4", eq: "C₆H₆ + CH₃–CHCl–CH₃ —(AlCl₃)→ C₆H₅–CH(CH₃)₂ + HCl", tipo: "Alquilación de Friedel-Crafts",
+      sub: [["Benceno", "C₆H₆", "reactivo"], ["2-Cloropropano", "CH₃–CHCl–CH₃", "reactivo"], ["Cloruro de aluminio", "AlCl₃", "catalizador (sobre la flecha)"], ["Isopropilbenceno (cumeno)", "C₆H₅–CH(CH₃)₂", "producto"], ["Cloruro de hidrógeno", "HCl", "subproducto"]] }
+  ];
+  function buildSheet() {
+    const body = $("hojabody"); if (body.dataset.built) return; body.dataset.built = "1";
+    const E = DOCS.examen.tabs, parse = (s) => { const m = /^([A-Za-z])\s*[·)]\s*(.*)$/.exec(s.title); return { L: m[1], name: m[2] }; };
+    const sec = (title, small, enun) => { const d = document.createElement("section"); d.className = "hsec"; d.innerHTML = `<h3>${title}<small>${small}</small></h3>${enun ? `<p class="enun">${enun}</p>` : ""}`; body.appendChild(d); return d; };
+    const cards = (host, steps, sc) => {
+      const grid = document.createElement("div"); grid.className = "hgrid"; host.appendChild(grid);
+      steps.forEach((st) => {
+        const { L, name } = parse(st), c = document.createElement("div"); c.className = "hcard";
+        c.innerHTML = `<div class="hl"><b>${L}</b><span>${st._ex || ""}</span></div>`;
+        grid.appendChild(c);
+        const t = thumb(st.draw, sc, false); c.appendChild(t.s); fit(t, 14);
+        const n = document.createElement("div"); n.className = "hn"; n.innerHTML = name; c.appendChild(n);
+      });
+    };
+    // 1
+    const s1 = sec("1. Nombre los compuestos aromáticos", "5 compuestos", "A, B, C, D y E del examen.");
+    cards(s1, E[0].steps.slice(1, 6), SC_);
+    // 2
+    const s2 = sec("Explique brevemente la estructura del benceno", "teoría", "");
+    s2.insertAdjacentHTML("beforeend", `<div class="hresp">El benceno (C<sub>6</sub>H<sub>6</sub>) es un anillo <b>plano</b> de seis carbonos, cada uno unido a un hidrógeno, con ángulos de <b>120°</b> (carbonos sp<sup>2</sup>). Kekulé lo dibujó con tres dobles enlaces alternados, pero los seis enlaces C–C son iguales (1,39 Å, entre un enlace sencillo de 1,54 Å y uno doble de 1,34 Å). Esto se explica por <b>resonancia</b>: los 6 electrones π están <b>deslocalizados</b> en todo el anillo, por eso se representa con un círculo. Esa deslocalización lo hace muy <b>estable</b> (aromático): reacciona por <b>sustitución</b> (cambia un H por otro grupo) y no por adición como los alquenos.</div>`);
+    const fig = thumb(E[1].steps[3].draw, SC_, false); fit(fig, 18); fig.s.style.cssText = "height:130px;width:130px;margin:8px 0 0"; s2.appendChild(fig.s);
+    // 3
+    const s3 = sec("10-3 Escriba la fórmula estructural de cada compuesto", "22 compuestos (a–v)", "Cada dibujo es la estructura que corresponde al nombre del examen.");
+    cards(s3, E[2].steps.slice(1).concat(E[3].steps), SC_);
+    // 4
+    const s4 = sec("0-5 Complete las reacciones y nombre las sustancias", "4 reacciones", "Reactivos, catalizador, productos y subproductos, cada uno con su nombre.");
+    HRX.forEach((r) => {
+      const d = document.createElement("div"); d.className = "hrx"; d.innerHTML = `<b>Reacción ${r.n} · ${r.tipo}</b>`;
+      s4.appendChild(d);
+      const t = thumb(rxFigure(RX[r.k], { quick: true }), SCR_, true); d.appendChild(t.s); fit(t, 16);
+      d.insertAdjacentHTML("beforeend", `<div class="eq">${SUBH(r.eq)}</div><table>${r.sub.map((x) => `<tr><td>${x[0]}</td><td>${SUBH(x[1])}</td><td>${x[2]}</td></tr>`).join("")}</table>${r.nota ? `<p class="enun" style="margin:8px 0 0"><b>Nota:</b> ${r.nota}</p>` : ""}`);
+    });
+  }
+  const SC_ = { w: 900, h: 620 }, SCR_ = { w: 1060, h: 470 };
+  $("hprint").addEventListener("click", () => window.print());
+
   /* ---------- guía paso a paso ---------- */
   const docObj = () => DOCS[cur.doc], tabObj = () => docObj().tabs[cur.tab];
   function setScene(s, bg, sc) { s.setAttribute("viewBox", `0 0 ${sc.w} ${sc.h}`); bg.setAttribute("width", sc.w); bg.setAttribute("height", sc.h); s.style.aspectRatio = sc.w + " / " + sc.h; }
@@ -982,7 +1080,14 @@ const PRACTICA = [
   }
   function loadDoc(d, t, step) {
     cur.doc = d;
-    ["examen", "aprende", "practica"].forEach((x) => $("doc-" + x).setAttribute("aria-selected", d === x));
+    ["hoja", "examen", "aprende", "practica"].forEach((x) => $("doc-" + x).setAttribute("aria-selected", d === x));
+    const hoja = d === "hoja"; $("hoja").hidden = !hoja; $("tabs").hidden = hoja; $("statement").hidden = hoja;
+    if (hoja) {
+      $("stage").hidden = true; $("practice").hidden = true; $("readbar").style.width = "0"; buildSheet();
+      $("footer").querySelector("span").innerHTML = "Solución completa del examen en una sola hoja. Los dibujos son los mismos del paso a paso.";
+      try { localStorage.setItem("aromaticos-pasos", JSON.stringify({ doc: "hoja", tab: 0, step: 0 })); } catch (e) {}
+      return;
+    }
     const prac = d === "practica"; $("stage").hidden = prac; $("practice").hidden = !prac;
     const nav = $("tabs"); nav.innerHTML = "";
     const list = prac ? PRACTICA : DOCS[d].tabs;
@@ -1038,17 +1143,17 @@ const PRACTICA = [
   $("pnext").addEventListener("click", () => { if (P.restart) { P.restart = false; } nextQ(); });
 
   /* ---------- controles ---------- */
-  const guided = () => cur.doc !== "practica";
+  const guided = () => cur.doc === "examen" || cur.doc === "aprende";
   $("prev").addEventListener("click", () => { if (cur.step > 0) { cur.step--; render(); } else if (cur.tab > 0) loadTab(cur.tab - 1, docObj().tabs[cur.tab - 1].steps.length - 1); });
   $("next").addEventListener("click", () => { const tab = tabObj(); if (cur.step < tab.steps.length - 1) { cur.step++; render(); } else if (cur.tab < docObj().tabs.length - 1) { loadTab(cur.tab + 1, 0); window.scrollTo({ top: $("tabs").offsetTop - 8, behavior: "smooth" }); } });
   $("replay").addEventListener("click", () => guided() && render());
   $("speed").addEventListener("change", (e) => { speed = +e.target.value; if (guided()) render(); });
-  ["examen", "aprende", "practica"].forEach((d) => $("doc-" + d).addEventListener("click", () => loadDoc(d)));
+  ["hoja", "examen", "aprende", "practica"].forEach((d) => $("doc-" + d).addEventListener("click", () => loadDoc(d)));
   document.addEventListener("keydown", (e) => { if (e.target.closest && e.target.closest("input,select,textarea")) return; if (!guided()) return; if (e.key === "ArrowRight") $("next").click(); else if (e.key === "ArrowLeft") $("prev").click(); });
   let saved = null; try { saved = JSON.parse(localStorage.getItem("aromaticos-pasos")); } catch (e) {}
   if (saved && saved.doc === "practica") loadDoc("practica", saved.tab);
   else if (saved && DOCS[saved.doc] && DOCS[saved.doc].tabs[saved.tab] && saved.step < DOCS[saved.doc].tabs[saved.tab].steps.length) loadDoc(saved.doc, saved.tab, saved.step);
-  else loadDoc("examen", 0, 0);
+  else loadDoc("hoja");
 })();
 
 </script>
